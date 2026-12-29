@@ -21,3 +21,4 @@ dist/
 kb/chroma_db/
 *.db
 *.sqlite
+kb/extracted_documents.jsonl
