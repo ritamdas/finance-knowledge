@@ -1,0 +1,92 @@
+# Source Registry — Global Fixed Income Knowledge Base
+# Follows Appendix A – Source and licensing checklist from the Architecture Blueprint.
+# A source authoritative for one purpose is not automatically authoritative for every purpose.
+# Source classes: regulatory_authority | contractual_authority | methodology | educational_material | market_data
+
+registry_version: 1
+generated_at: "2026-12-20T00:00:00Z"
+jurisdiction_coverage:
+  - GLOBAL
+  - US
+  - EMEA
+  - APAC
+
+sources:
+  # ── GLOBAL ──────────────────────────────────────────────────────────────────
+  - source_id: FINRA-001
+    key: finra
+    class: [regulatory_authority, market_data]
+    name: "FINRA Fixed Income Data"
+    organization: "Financial Industry Regulatory Authority"
+    canonical_url: "https://www.finra.org/finra-data/fixed-income"
+    data_glossary_url: "https://www.finra.org/finra-data/fixed-income/data-glossary"
+    description: >
+      Comprehensive, real-time access to fixed income security and trade information
+      compiled from multiple sources, including TRACE, Refinitiv, S&P, Moody's, and
+      Black Knight Technologies. Primary US source for corporate and agency bond
+      trades, prices, and market statistics.
+    blueprint_section: "5.2 US sources"
+    priority_material:
+      - "TRACE — corporate and agency bonds"
+      - "Structured-product data and specifications"
+      - "End-of-day bond market activity"
+      - "Bond market sentiment"
+      - "Most active corporate bonds"
+      - "Treasury aggregate statistics"
+      - "Structured product activity reports and tables"
+      - "Fixed income distributions"
+    instrument_scope:
+      - corporate bonds
+      - agency bonds
+      - treasury securities
+      - asset-backed securities (ABS)
+      - collateralized mortgage obligations (CMO)
+      - mortgage-backed securities (MBS)
+      - to-be-announced (TBA) securities
+    jurisdiction_scope:
+      - US
+    access_method: "login_required"
+    access_url: "https://ews.finra.org/auth/logon?realm=ews&goto=https://gateway.finra.org/app/data?rcpRedirNum=1"
+    subscription_required: false
+    commercial_use_allowed: false
+    non_commercial_only: true
+    licensing:
+      agreement_url: "https://www.finra.org/finra-data/fixed-income/user-agreement"
+      terms: "Non-commercial use. Save data views and create/manage Bond Watchlist."
+      redistribution_allowed: false
+      retention_policy: "Per FINRA Fixed Income Data User Agreement"
+    retrieval:
+      method: "web_ui"
+      requires_login: true
+      subscription_feeds_available: true
+      feed_types:
+        - "TRACE real-time data feeds"
+        - "End-of-day transaction file"
+        - "TRACE enhanced historical data"
+        - "TRACE Security Activity Report (TSAR)"
+        - "Academic corporate bond data"
+    data_accuracy_disclaimer: >
+      FINRA and its information providers do not guarantee accuracy, completeness,
+      or timeliness. Individuals should not make investment or other financial
+      decisions solely on the basis of this data.
+    extraction_status: pending
+    validation_status: pending
+    reviewer: null
+    retrieved_at: null
+    checksum: null
+    original_file_location: null
+    notes: >
+      Listed in blueprint Section 5.2 (US sources) under FINRA: TRACE, corporate
+      and agency bonds, structured-product data and specifications. Search requires
+      agreement to the Fixed Income User Agreement. Web UI; automated ingestion
+      would need subscription feeds or careful compliance with the user agreement.
+
+  # Placeholder for other global sources (ISDA, FpML, ICMA, BIS, QuantLib, OpenFIGI, FRED)
+  # - source_id: ISDA-001
+  #   key: isda
+  #   class: [regulatory_authority, methodology]
+  #   name: "ISDA"
+  #   canonical_url: "https://www.isda.org/"
+  #   jurisdiction_scope: [GLOBAL]
+  #   instrument_scope: [rates, derivatives]
+  #   ...

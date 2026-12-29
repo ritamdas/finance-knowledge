@@ -1,0 +1,11 @@
+{
+  "txn_code": "COUPON_PAYMENT",
+  "name": "Coupon Payment",
+  "mv_effect": "Dirty MV drops by coupon amount on ex-date/pay-date as accrued interest resets to zero",
+  "cash_effect": "Cash increases by exact coupon amount received",
+  "double_counting_guard": "Never count coupon receipt AND positive accrued-interest reset on the same day",
+  "relevant_drivers": [
+    "corporate_action_lifecycle",
+    "carry_accrual"
+  ]
+}

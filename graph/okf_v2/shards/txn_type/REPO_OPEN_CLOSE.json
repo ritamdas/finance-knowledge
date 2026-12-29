@@ -1,0 +1,12 @@
+{
+  "txn_code": "REPO_OPEN_CLOSE",
+  "name": "Repo / Reverse Repo Open or Close",
+  "mv_effect": "Financing accrual moves linearly over ACT/360 (USD/EUR) or ACT/365F (GBP/JPY)",
+  "cash_effect": "Cash leg exchanged against collateral leg at haircut",
+  "double_counting_guard": "Separate collateral bond market move from repo financing interest",
+  "relevant_drivers": [
+    "carry_accrual",
+    "margin_collateral",
+    "ir_dv01"
+  ]
+}

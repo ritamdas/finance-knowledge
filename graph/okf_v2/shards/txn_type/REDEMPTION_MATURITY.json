@@ -1,0 +1,12 @@
+{
+  "txn_code": "REDEMPTION_MATURITY",
+  "name": "Maturity / Full Redemption / Call",
+  "mv_effect": "Instrument MV drops to 0 after pull-to-par",
+  "cash_effect": "Cash increases by principal redemption + final coupon",
+  "double_counting_guard": "Do not attribute redemption loss separately if position factor already went to 0",
+  "relevant_drivers": [
+    "corporate_action_lifecycle",
+    "theta_time_decay",
+    "carry_accrual"
+  ]
+}

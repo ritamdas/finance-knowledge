@@ -1,0 +1,12 @@
+{
+  "txn_code": "CREDIT_EVENT",
+  "name": "Credit Event / Restructuring / Default",
+  "mv_effect": "Bond/CDS jumps to recovery value (JTD)",
+  "cash_effect": "Auction settlement cashflow on settlement date",
+  "double_counting_guard": "Do not apply continuous CS01 move on top of full Jump-to-Default move",
+  "relevant_drivers": [
+    "credit_cs01",
+    "corporate_action_lifecycle",
+    "xva_adjustment"
+  ]
+}

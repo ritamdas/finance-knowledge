@@ -1,0 +1,12 @@
+{
+  "txn_code": "EXERCISE_ASSIGNMENT",
+  "name": "Option Exercise / Assignment",
+  "mv_effect": "Option MV extinguishes; underlying position created/removed at strike",
+  "cash_effect": "Cash settles intrinsic value (cash-settled) or strike notional (physically settled)",
+  "double_counting_guard": "Net option extinguishment against underlying booking difference from strike",
+  "relevant_drivers": [
+    "corporate_action_lifecycle",
+    "price_spot_delta",
+    "vol_vega"
+  ]
+}

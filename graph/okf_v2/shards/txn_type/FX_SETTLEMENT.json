@@ -1,0 +1,12 @@
+{
+  "txn_code": "FX_SETTLEMENT",
+  "name": "FX Spot / Forward Settlement",
+  "mv_effect": "Settling FX legs roll off; residual local-currency cash revalues at EOD spot",
+  "cash_effect": "Reciprocal currency cash legs move simultaneously",
+  "double_counting_guard": "Separate FX translation on existing MV from FX forward-point carry",
+  "relevant_drivers": [
+    "fx_translation",
+    "carry_accrual",
+    "ir_dv01"
+  ]
+}

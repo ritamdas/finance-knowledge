@@ -1,0 +1,162 @@
+# FINRA — Detailed Source Entry
+# Global Fixed Income Knowledge Base
+# Cross-referenced with Appendix A – Source and licensing checklist.
+
+source_id: FINRA-001
+key: finra
+registry_version: 1
+last_updated: "2026-12-20"
+
+# ── 1. Publisher and organization identity ──────────────────────────────────
+publisher:
+  name: "Financial Industry Regulatory Authority"
+  short_name: "FINRA"
+  type: "self-regulatory organization"
+  jurisdiction: "United States"
+
+# ── 2. Canonical URL and document identifier ────────────────────────────────
+urls:
+  landing_page: "https://www.finra.org/finra-data/fixed-income"
+  data_glossary: "https://www.finra.org/finra-data/fixed-income/data-glossary"
+  user_agreement: "https://www.finra.org/finra-data/fixed-income/user-agreement"
+  login_portal: "https://ews.finra.org/auth/logon?realm=ews&goto=https://gateway.finra.org/app/data?rcpRedirNum=1"
+  trace_data_feeds: "https://www.finra.org/filing-reporting/trace/content-licensing/real-time-end-day-market-data-agreements"
+  end_of_day_file: "https://www.finra.org/filing-reporting/trace/content-licensing/end-day-file-layout-and-agreement"
+  enhanced_historical: "https://www.finra.org/filing-reporting/trace/historic-academic-data"
+  tsar: "https://www.finra.org/filing-reporting/trace/data"
+
+document_identifier: "FINRA Fixed Income Data Center"
+
+# ── 3. Document title, format, publication date and effective date ─────────
+title: "Fixed Income Data"
+format: "web portal with downloadable files and subscription feeds"
+publication_date: null
+effective_date: null
+update_frequency: >
+  Real-time for security lookup and trade history.
+  End-of-day for aggregate statistics.
+  Daily, monthly, or yearly depending on dataset type.
+
+# ── 4. Jurisdiction, market and instrument scope ────────────────────────────
+jurisdiction:
+  - US
+market_coverage:
+  - US fixed income
+  - US corporate bonds
+  - US agency bonds
+  - US treasury securities
+  - US securitized products (ABS, CMO, MBS, TBA)
+  - US municipal securities (via EMMA reference)
+
+instrument_scope:
+  primary:
+    - corporate bonds
+    - agency bonds
+    - treasury securities
+    - asset-backed securities (ABS)
+    - collateralized mortgage obligations (CMO)
+    - mortgage-backed securities (MBS)
+    - to-be-announced (TBA) securities
+  secondary:
+    - municipal securities (reference only; see EMMA)
+  blueprint_chapters:
+    - "chapter_08_spreads_101.md"
+    - "chapter_09_repo_funding_engine.md"
+    - "chapter_10_treasury_microstructure_relative_value.md"
+    - "chapter_23_treasury_futures.md"
+    - "chapter_24_stir_futures_convexity_adjustments.md"
+    - "chapter_25_interest_rate_swaps_mechanics_valuation.md"
+    - "chapter_26_swap_pv01_dv01_hedging.md"
+    - "chapter_27_swap_spreads_asset_swaps_swap_curve_rv.md"
+    - "chapter_28_basis_trades.md"
+    - "chapter_29_fx_spot_forwards.md"
+    - "chapter_30_fx_swaps_cross_currency_swaps.md"
+    - "chapter_31_multi_currency_risk.md"
+
+# ── 5. Version, amendment and supersession history ──────────────────────────
+version_history: []
+amendment_notes: >
+  Page retrieved 20 December 2026. Content subject to change; re-verify before
+  production ingestion. Supersession: none recorded.
+supersedes: null
+superseded_by: null
+
+# ── 6. Access method ────────────────────────────────────────────────────────
+access:
+  type: "web_ui_with_login"
+  login_required: true
+  login_portal: "https://ews.finra.org/auth/logon?realm=ews&goto=https://gateway.finra.org/app/data?rcpRedirNum=1"
+  public_browsing: true
+  search_by: ["TRACE symbol", "CUSIP"]
+  subscription_feeds: true
+  feed_types:
+    - TRACE real-time data feeds
+    - End-of-day transaction file
+    - TRACE enhanced historical data
+    - TRACE Security Activity Report (TSAR)
+    - Academic corporate bond data
+  api_available: false  # Web UI and subscription files only; no public REST API documented
+  bulk_download: false
+
+# ── 7. License and terms ────────────────────────────────────────────────────
+license:
+  agreement_url: "https://www.finra.org/finra-data/fixed-income/user-agreement"
+  use_category: "non_commercial"
+  commercial_use_allowed: false
+  ingestion_allowed: true
+  internal_use_allowed: true
+  redistribution_allowed: false
+  retention_policy: "Per FINRA Fixed Income Data User Agreement"
+  attribution_required: true
+  notes: >
+    FINRA Data provides non-commercial use of data, specifically the ability to
+    save data views and create and manage a Bond Watchlist. Use of this site is
+    subject to the Fixed Income Data User Agreement.
+
+# ── 8. Checksum, retrieval timestamp and original-file location ─────────────
+retrieval:
+  retrieved_at: "2026-12-20T00:00:00Z"
+  retrieved_by: "opencode (webfetch)"
+  checksum: null
+  original_file_location: null
+  page_hash: null
+
+# ── 9. Extraction status, validation status and reviewer ────────────────────
+extraction_status: pending
+validation_status: pending
+reviewer: null
+validation_notes: null
+
+# ── 10. Blueprint alignment ─────────────────────────────────────────────────
+blueprint:
+  section: "5.2 US sources"
+  role: "regulatory authority + market data"
+  priority_material:
+    - "TRACE, corporate and agency bonds"
+    - "Structured-product data and specifications"
+  ontology_domains:
+    - valuation
+    - yield_and_curves
+    - spreads
+    - trading_and_settlement
+    - reconciliation
+  calculation_modules:
+    - bond_pricing
+    - spreads
+    - duration
+    - reconciliation
+  data_quality_disclaimer: >
+    FINRA and its information providers do not guarantee the accuracy,
+    completeness or timeliness of the data. Individuals should not make
+    investment or other financial decisions solely on the basis of this data.
+
+# ── 11. Related local files in C:\mas ───────────────────────────────────────
+local_references:
+  - path: "C:\mas\fixed-income-practice-and-theory\chapters\chapter_08_spreads_101.md"
+    relevance: "spread mechanics — aligns with FINRA bond spread data"
+  - path: "C:\mas\fixed-income-practice-and-theory\chapters\chapter_09_repo_funding_engine.md"
+    relevance: "repo funding — aligns with FINRA repo/adjoining data"
+  - path: "C:\mas\fixed-income-practice-and-theory\chapters\chapter_25_interest_rate_swaps_mechanics_valuation.md"
+    relevance: "IRS mechanics — aligns with FINRA rates/credit-linked instruments"
+  - path: "C:\mas\Global_Fixed_Income_Knowledge_Base_Blueprint.pdf"
+    relevance: "Architecture blueprint; Section 5.2 lists FINRA as a US source"

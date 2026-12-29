@@ -1,0 +1,20 @@
+{
+  "code_prefix": "EQ_APAC",
+  "name": "APAC Cash Equities",
+  "asset_class": "equity",
+  "jurisdiction": "APAC",
+  "default_rate": "TONA",
+  "default_day_count": "ACT/365F",
+  "expected_drivers": [
+    "price_spot_delta",
+    "carry_accrual",
+    "fx_translation",
+    "corporate_action_lifecycle"
+  ],
+  "driver_formulas": {
+    "price_spot_delta": "Delta * dS",
+    "carry_accrual": "Accrued_t - Accrued_t_minus_1 + Coupon_Paid + Dividend - Funding_Cost",
+    "fx_translation": "MV_local * (FX_t - FX_t_minus_1) + FX_Delta * dFX",
+    "corporate_action_lifecycle": "Cashflow_Event + Exercise_Payoff + Reset_Adj + Prepayment_Effect"
+  }
+}

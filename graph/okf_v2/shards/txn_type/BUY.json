@@ -1,0 +1,12 @@
+{
+  "txn_code": "BUY",
+  "name": "Buy / Open Long",
+  "mv_effect": "MV increases by trade notional + intraday price move from trade price to EOD mark",
+  "cash_effect": "Cash decreases by settlement consideration (incl. accrued interest for bonds)",
+  "double_counting_guard": "Separate trade-price-to-EOD MTM from trade cash flow; do not add accrued twice on dirty-quoted bonds",
+  "relevant_drivers": [
+    "price_spot_delta",
+    "carry_accrual",
+    "fx_translation"
+  ]
+}

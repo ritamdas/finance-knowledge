@@ -1,0 +1,4 @@
+{"id": "REL-82d014fe7d8c", "type": "HAS_MOVEMENT", "source_id": "INSTR-TREASURY-10Y", "target_id": "MOV-000001", "properties": {}, "sources": ["FINRA TRACE end-of-day price"]}
+{"id": "REL-ff18111c8cee", "type": "HAS_MOVEMENT", "source_id": "INSTR-TREASURY-10Y", "target_id": "MOV-000002", "properties": {}, "sources": ["Day count ACT/ACT calculation"]}
+{"id": "REL-723c7bf5c606", "type": "HAS_MOVEMENT", "source_id": "INSTR-TREASURY-10Y", "target_id": "MOV-000003", "properties": {}, "sources": ["TRACE trade report"]}
+{"id": "REL-48782c2a1cb1", "type": "HAS_RECONCILIATION", "source_id": "POS-001", "target_id": "REC-000001", "properties": {}, "sources": ["FINRA TRACE", "Chapter 5: Fixed-Rate Bond Pricing"]}

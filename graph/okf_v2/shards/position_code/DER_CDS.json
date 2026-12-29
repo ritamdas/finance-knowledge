@@ -1,0 +1,26 @@
+{
+  "code_prefix": "DER_CDS",
+  "name": "Credit Default Swap / Index",
+  "asset_class": "credit_derivatives",
+  "jurisdiction": "US",
+  "default_rate": "SOFR",
+  "default_day_count": "ACT/360",
+  "expected_drivers": [
+    "credit_cs01",
+    "ir_dv01",
+    "vol_vega",
+    "theta_time_decay",
+    "carry_accrual",
+    "corporate_action_lifecycle",
+    "xva_adjustment"
+  ],
+  "driver_formulas": {
+    "credit_cs01": "-CS01 * dSpread_bp + JTD",
+    "ir_dv01": "-DV01 * dY_bp  or  Rho * dr",
+    "vol_vega": "Vega * dSigma + Vanna * dS * dSigma + 0.5 * Volga * (dSigma)^2",
+    "theta_time_decay": "Theta * dt",
+    "carry_accrual": "Accrued_t - Accrued_t_minus_1 + Coupon_Paid + Dividend - Funding_Cost",
+    "corporate_action_lifecycle": "Cashflow_Event + Exercise_Payoff + Reset_Adj + Prepayment_Effect",
+    "xva_adjustment": "dXVA = dCVA + dDVA + dFVA + dMVA + dKVA"
+  }
+}

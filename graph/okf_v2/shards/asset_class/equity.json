@@ -1,0 +1,297 @@
+{
+  "asset_class": "equity",
+  "label": "Equity",
+  "domain": "equity",
+  "description": "Cash equities, ETFs, equity indices, ADRs/GDRs, equity swaps",
+  "primary_drivers": [
+    "price_spot_delta",
+    "carry_accrual",
+    "fx_translation",
+    "corporate_action_lifecycle"
+  ],
+  "driver_formulas": {
+    "price_spot_delta": "Delta * dS",
+    "carry_accrual": "Accrued_t - Accrued_t_minus_1 + Coupon_Paid + Dividend - Funding_Cost",
+    "fx_translation": "MV_local * (FX_t - FX_t_minus_1) + FX_Delta * dFX",
+    "corporate_action_lifecycle": "Cashflow_Event + Exercise_Payoff + Reset_Adj + Prepayment_Effect"
+  },
+  "driver_details": {
+    "price_spot_delta": {
+      "label": "Spot / Underlying Price Move (Delta)",
+      "formula": "Delta * dS",
+      "sign_convention": "long_positive_on_up_move",
+      "inputs": [
+        "spot_price_t_minus_1",
+        "spot_price_t",
+        "delta"
+      ]
+    },
+    "carry_accrual": {
+      "label": "Carry, Coupon Accrual, Dividend & Funding",
+      "formula": "Accrued_t - Accrued_t_minus_1 + Coupon_Paid + Dividend - Funding_Cost",
+      "sign_convention": "net_income_positive",
+      "inputs": [
+        "accrued_interest",
+        "coupon_rate",
+        "day_count",
+        "repo_rate",
+        "dividend",
+        "borrow_fee"
+      ]
+    },
+    "fx_translation": {
+      "label": "FX Spot & Cross-Currency Translation",
+      "formula": "MV_local * (FX_t - FX_t_minus_1) + FX_Delta * dFX",
+      "sign_convention": "positive_when_local_ccy_strengthens",
+      "inputs": [
+        "fx_spot_t_minus_1",
+        "fx_spot_t",
+        "fx_forward_points",
+        "xccy_basis",
+        "reporting_currency"
+      ]
+    },
+    "corporate_action_lifecycle": {
+      "label": "Lifecycle Events & Corporate Actions",
+      "formula": "Cashflow_Event + Exercise_Payoff + Reset_Adj + Prepayment_Effect",
+      "sign_convention": "cash_in_positive_net_of_mv_drop",
+      "inputs": [
+        "event_type",
+        "effective_date",
+        "fixings",
+        "exercise_indicator",
+        "prepayment_cpr_psa"
+      ]
+    }
+  },
+  "reference_rates": {
+    "US": [
+      {
+        "name": "SOFR",
+        "currency": "USD",
+        "type": "RFR",
+        "day_count": "ACT/360"
+      },
+      {
+        "name": "EFFR",
+        "currency": "USD",
+        "type": "RFR",
+        "day_count": "ACT/360"
+      },
+      {
+        "name": "OBFR",
+        "currency": "USD",
+        "type": "RFR",
+        "day_count": "ACT/360"
+      },
+      {
+        "name": "CORRA",
+        "currency": "CAD",
+        "type": "RFR",
+        "day_count": "ACT/365F"
+      }
+    ],
+    "EMEA": [
+      {
+        "name": "ESTR",
+        "currency": "EUR",
+        "type": "RFR",
+        "day_count": "ACT/360"
+      },
+      {
+        "name": "EURIBOR",
+        "currency": "EUR",
+        "type": "IBOR",
+        "day_count": "ACT/360"
+      },
+      {
+        "name": "SONIA",
+        "currency": "GBP",
+        "type": "RFR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "SARON",
+        "currency": "CHF",
+        "type": "RFR",
+        "day_count": "ACT/360"
+      }
+    ],
+    "APAC": [
+      {
+        "name": "TONA",
+        "currency": "JPY",
+        "type": "RFR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "TIBOR",
+        "currency": "JPY",
+        "type": "IBOR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "HIBOR",
+        "currency": "HKD",
+        "type": "IBOR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "SORA",
+        "currency": "SGD",
+        "type": "RFR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "BBSW",
+        "currency": "AUD",
+        "type": "IBOR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "SHIBOR",
+        "currency": "CNY",
+        "type": "IBOR",
+        "day_count": "ACT/360"
+      }
+    ],
+    "GLOBAL": [
+      {
+        "name": "LIBOR",
+        "currency": "MULTI",
+        "type": "LEGACY_IBOR",
+        "day_count": "ACT/360"
+      }
+    ]
+  },
+  "top_instruments": [
+    {
+      "id": "ASSETCLASS-0001",
+      "name": "Equity",
+      "type": "equity"
+    },
+    {
+      "id": "INSTRUMENT-0001",
+      "name": "Swap",
+      "type": "swap"
+    },
+    {
+      "id": "INSTRUMENT-0002",
+      "name": "Note",
+      "type": "note"
+    },
+    {
+      "id": "INSTRUMENT-0003",
+      "name": "Bond",
+      "type": "bond"
+    },
+    {
+      "id": "INSTRUMENT-0004",
+      "name": "Zero-Coupon",
+      "type": "zero-coupon"
+    },
+    {
+      "id": "INSTRUMENT-0005",
+      "name": "Future",
+      "type": "future"
+    },
+    {
+      "id": "INSTRUMENT-0006",
+      "name": "Callable",
+      "type": "callable"
+    },
+    {
+      "id": "INSTRUMENT-0072",
+      "name": "Equity Swap",
+      "type": "equity swap"
+    },
+    {
+      "id": "INSTRUMENT-0073",
+      "name": "Total Return Swap",
+      "type": "total return swap"
+    },
+    {
+      "id": "INSTRUMENT-0022",
+      "name": "Pass-Through",
+      "type": "pass-through"
+    },
+    {
+      "id": "INSTRUMENT-0023",
+      "name": "Mortgage Loan",
+      "type": "mortgage loan"
+    },
+    {
+      "id": "INSTRUMENT-0024",
+      "name": "Io",
+      "type": "io"
+    },
+    {
+      "id": "INSTRUMENT-0054",
+      "name": "Bankers Acceptance",
+      "type": "bankers acceptance"
+    },
+    {
+      "id": "INSTRUMENT-0055",
+      "name": "Leveraged Loan",
+      "type": "leveraged loan"
+    }
+  ],
+  "evidence_summary": {
+    "price_spot_delta": [
+      {
+        "source": "Option Spread Strategies - Trading Up, Down, and Sideways Markets 2009.pdf",
+        "mentions": 853
+      },
+      {
+        "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+        "mentions": 655
+      },
+      {
+        "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+        "mentions": 538
+      }
+    ],
+    "carry_accrual": [
+      {
+        "source": "fixed_income_securities.txt",
+        "mentions": 636
+      },
+      {
+        "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+        "mentions": 561
+      },
+      {
+        "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+        "mentions": 547
+      }
+    ],
+    "fx_translation": [
+      {
+        "source": "Currency Strategy - The Practitioners Guide to Currency Investing, Hedging and Forecasting 2002.pdf",
+        "mentions": 800
+      },
+      {
+        "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+        "mentions": 235
+      },
+      {
+        "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+        "mentions": 222
+      }
+    ],
+    "corporate_action_lifecycle": [
+      {
+        "source": "fixed_income_securities.txt",
+        "mentions": 2717
+      },
+      {
+        "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+        "mentions": 1409
+      },
+      {
+        "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+        "mentions": 1402
+      }
+    ]
+  }
+}

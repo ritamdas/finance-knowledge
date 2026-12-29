@@ -1,0 +1,12 @@
+{
+  "txn_code": "NOVATION_UNWIND",
+  "name": "Trade Unwind / Novation / Compression",
+  "mv_effect": "Terminated derivative MV moves to 0",
+  "cash_effect": "Upfront termination fee exchanged",
+  "double_counting_guard": "Match termination fee against T-1 MV + XVA release",
+  "relevant_drivers": [
+    "corporate_action_lifecycle",
+    "xva_adjustment",
+    "ir_dv01"
+  ]
+}

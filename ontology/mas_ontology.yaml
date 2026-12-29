@@ -1,0 +1,454 @@
+version: "1.0"
+name: "MAS Global Multi-Asset Class Ontology"
+description: >-
+  Ontology for a US-based global investment bank's Multi-Asset Class (MAS)
+  knowledge base and knowledge graph covering Equity, FICC (Fixed Income,
+  Commodities, Cash/FX), Derivatives (Rates, Credit, Options, Futures/Forwards),
+  and Loans across US, EMEA, and APAC — optimized for T-1 vs T market value
+  movement verification and P&L attribution.
+
+asset_classes:
+  equity:
+    label: "Equity"
+    domain: "equity"
+    description: "Cash equities, ETFs, equity indices, ADRs/GDRs, equity swaps"
+    keywords:
+      - "equity"
+      - "stock"
+      - "common stock"
+      - "preferred stock"
+      - "etf"
+      - "adr"
+      - "gdr"
+      - "equity swap"
+      - "total return swap"
+      - "dividend yield"
+      - "share"
+    primary_drivers:
+      - "price_spot_delta"
+      - "carry_accrual"
+      - "fx_translation"
+      - "corporate_action_lifecycle"
+
+  fixed_income:
+    label: "Fixed Income"
+    domain: "ficc"
+    description: "Sovereign, corporate, municipal, inflation-linked, and securitized bonds"
+    keywords:
+      - "bond"
+      - "treasury"
+      - "note"
+      - "bill"
+      - "gilt"
+      - "bund"
+      - "jgb"
+      - "mbs"
+      - "rmbs"
+      - "cmbs"
+      - "abs"
+      - "cmo"
+      - "cdo"
+      - "clo"
+      - "tba"
+      - "covered bond"
+      - "zero-coupon"
+      - "callable bond"
+      - "puttable bond"
+      - "convertible bond"
+      - "inflation-linked"
+      - "tips"
+      - "frn"
+      - "floating-rate note"
+      - "perpetual"
+      - "at1"
+      - "municipal bond"
+    primary_drivers:
+      - "ir_dv01"
+      - "gamma_convexity"
+      - "credit_cs01"
+      - "carry_accrual"
+      - "roll_down"
+      - "theta_time_decay"
+      - "fx_translation"
+      - "corporate_action_lifecycle"
+
+  rates_derivatives:
+    label: "Interest Rate Derivatives"
+    domain: "derivatives"
+    description: "IRS, OIS, basis swaps, cross-currency swaps, swaptions, caps/floors, FRAs"
+    keywords:
+      - "interest rate swap"
+      - "irs"
+      - "ois swap"
+      - "overnight index swap"
+      - "basis swap"
+      - "cross-currency swap"
+      - "xccy swap"
+      - "swaption"
+      - "cap"
+      - "floor"
+      - "collar"
+      - "fra"
+      - "forward rate agreement"
+      - "cms"
+      - "constant maturity swap"
+      - "range accrual"
+    primary_drivers:
+      - "ir_dv01"
+      - "gamma_convexity"
+      - "vol_vega"
+      - "theta_time_decay"
+      - "carry_accrual"
+      - "roll_down"
+      - "fx_translation"
+      - "xva_adjustment"
+      - "margin_collateral"
+
+  credit_derivatives:
+    label: "Credit Derivatives"
+    domain: "derivatives"
+    description: "Single-name CDS, CDX/iTraxx indices, CDS options, tranches, CLNs"
+    keywords:
+      - "cds"
+      - "credit default swap"
+      - "cdx"
+      - "itraxx"
+      - "credit spread option"
+      - "cdo tranche"
+      - "credit-linked note"
+      - "cln"
+      - "first-to-default"
+      - "nth-to-default"
+    primary_drivers:
+      - "credit_cs01"
+      - "ir_dv01"
+      - "vol_vega"
+      - "theta_time_decay"
+      - "carry_accrual"
+      - "corporate_action_lifecycle"
+      - "xva_adjustment"
+
+  options:
+    label: "Options"
+    domain: "derivatives"
+    description: "Exchange-traded and OTC vanilla and exotic options across all underlyings"
+    keywords:
+      - "call option"
+      - "put option"
+      - "european option"
+      - "american option"
+      - "bermudan option"
+      - "barrier option"
+      - "asian option"
+      - "lookback option"
+      - "digital option"
+      - "binary option"
+      - "knock-out"
+      - "knock-in"
+      - "straddle"
+      - "strangle"
+      - "butterfly"
+      - "condor"
+      - "box spread"
+      - "vertical spread"
+      - "calendar spread"
+      - "equity option"
+      - "index option"
+      - "fx option"
+      - "currency option"
+      - "bond option"
+      - "futures option"
+      - "commodity option"
+      - "exotic option"
+      - "vanilla option"
+    primary_drivers:
+      - "price_spot_delta"
+      - "gamma_convexity"
+      - "vol_vega"
+      - "theta_time_decay"
+      - "ir_dv01"
+      - "carry_accrual"
+      - "fx_translation"
+      - "corporate_action_lifecycle"
+      - "margin_collateral"
+
+  futures_forwards:
+    label: "Futures & Forwards"
+    domain: "derivatives"
+    description: "Bond, STIR, equity index, FX, and commodity futures and forwards/NDFs"
+    keywords:
+      - "future"
+      - "futures contract"
+      - "forward"
+      - "forward contract"
+      - "bond future"
+      - "treasury future"
+      - "stir future"
+      - "sofr future"
+      - "eurodollar future"
+      - "euribor future"
+      - "index future"
+      - "fx forward"
+      - "currency forward"
+      - "ndf"
+      - "non-deliverable forward"
+      - "commodity future"
+      - "cheapest-to-deliver"
+      - "ctd"
+    primary_drivers:
+      - "price_spot_delta"
+      - "ir_dv01"
+      - "carry_accrual"
+      - "roll_down"
+      - "fx_translation"
+      - "commodity_curve"
+      - "margin_collateral"
+      - "corporate_action_lifecycle"
+
+  commodities:
+    label: "Commodities"
+    domain: "ficc"
+    description: "Energy, metals, agriculture, power/gas, emissions, and commodity swaps/forwards"
+    keywords:
+      - "commodity"
+      - "crude oil"
+      - "wti"
+      - "brent"
+      - "natural gas"
+      - "power"
+      - "electricity"
+      - "gold"
+      - "silver"
+      - "copper"
+      - "aluminum"
+      - "metals"
+      - "agriculture"
+      - "grain"
+      - "corn"
+      - "wheat"
+      - "soybean"
+      - "commodity swap"
+      - "crack spread"
+      - "spark spread"
+      - "convenience yield"
+      - "contango"
+      - "backwardation"
+      - "emissions"
+      - "carbon credit"
+    primary_drivers:
+      - "price_spot_delta"
+      - "commodity_curve"
+      - "carry_accrual"
+      - "roll_down"
+      - "vol_vega"
+      - "ir_dv01"
+      - "fx_translation"
+      - "margin_collateral"
+
+  cash_fx:
+    label: "Cash, Funding & FX"
+    domain: "ficc"
+    description: "Cash balances, deposits, money market instruments, repo, sec lending, FX spot/swaps"
+    keywords:
+      - "repo"
+      - "reverse repo"
+      - "buy/sell back"
+      - "securities lending"
+      - "commercial paper"
+      - "certificate of deposit"
+      - "bankers acceptance"
+      - "money market"
+      - "fx spot"
+      - "fx swap"
+      - "currency swap"
+      - "cash collateral"
+      - "tri-party repo"
+      - "general collateral"
+      - "special repo"
+      - "deposit"
+      - "nostro"
+      - "margin cash"
+    primary_drivers:
+      - "fx_translation"
+      - "carry_accrual"
+      - "ir_dv01"
+      - "margin_collateral"
+      - "corporate_action_lifecycle"
+
+  loans:
+    label: "Loans"
+    domain: "credit"
+    description: "Term loans, syndicated loans, revolving credit, leveraged loans, mortgages"
+    keywords:
+      - "term loan"
+      - "syndicated loan"
+      - "revolving credit"
+      - "revolver"
+      - "leveraged loan"
+      - "delayed-draw"
+      - "ddtl"
+      - "mortgage loan"
+      - "bridge loan"
+      - "amortizing loan"
+      - "bullet loan"
+      - "loan participation"
+      - "trade finance"
+      - "letter of credit"
+    primary_drivers:
+      - "ir_dv01"
+      - "credit_cs01"
+      - "carry_accrual"
+      - "fx_translation"
+      - "corporate_action_lifecycle"
+      - "margin_collateral"
+
+jurisdictions:
+  US:
+    label: "United States"
+    region: "AMER"
+    currencies: ["USD"]
+    keywords: ["us", "u.s.", "united states", "sec", "cftc", "fed", "federal reserve", "fomc", "finra", "dtcc", "cme", "ice", "occ", "nyse", "nasdaq", "treasury", "sofr", "sifma", "arrc"]
+  EMEA:
+    label: "Europe, Middle East & Africa"
+    region: "EMEA"
+    currencies: ["EUR", "GBP", "CHF", "SEK", "NOK", "DKK", "PLN", "ZAR"]
+    keywords: ["emea", "europe", "european", "eu", "uk", "ecb", "boe", "snb", "esma", "emir", "mifid", "lch", "eurex", "estr", "euribor", "sonia", "saron", "gilt", "bund", "oat", "btp", "itraxx"]
+  APAC:
+    label: "Asia-Pacific"
+    region: "APAC"
+    currencies: ["JPY", "HKD", "SGD", "AUD", "NZD", "CNY", "CNH", "KRW", "INR", "TWD"]
+    keywords: ["apac", "asia", "japan", "boj", "jgb", "tona", "tibor", "jscc", "hong kong", "hibor", "hkma", "singapore", "sora", "mas", "australia", "bbsw", "rba", "china", "shibor", "pboc", "india", "rbi", "mibor", "korea"]
+  GLOBAL:
+    label: "Global / Cross-Regional"
+    region: "GLOBAL"
+    currencies: []
+    keywords: ["isda", "basel", "bcbs", "iosco", "csa", "simm", "libor", "xva", "global"]
+
+reference_rates:
+  SOFR: { jurisdiction: "US", currency: "USD", type: "RFR", day_count: "ACT/360" }
+  EFFR: { jurisdiction: "US", currency: "USD", type: "RFR", day_count: "ACT/360" }
+  OBFR: { jurisdiction: "US", currency: "USD", type: "RFR", day_count: "ACT/360" }
+  ESTR: { jurisdiction: "EMEA", currency: "EUR", type: "RFR", day_count: "ACT/360" }
+  EURIBOR: { jurisdiction: "EMEA", currency: "EUR", type: "IBOR", day_count: "ACT/360" }
+  SONIA: { jurisdiction: "EMEA", currency: "GBP", type: "RFR", day_count: "ACT/365F" }
+  SARON: { jurisdiction: "EMEA", currency: "CHF", type: "RFR", day_count: "ACT/360" }
+  TONA: { jurisdiction: "APAC", currency: "JPY", type: "RFR", day_count: "ACT/365F" }
+  TIBOR: { jurisdiction: "APAC", currency: "JPY", type: "IBOR", day_count: "ACT/365F" }
+  HIBOR: { jurisdiction: "APAC", currency: "HKD", type: "IBOR", day_count: "ACT/365F" }
+  SORA: { jurisdiction: "APAC", currency: "SGD", type: "RFR", day_count: "ACT/365F" }
+  BBSW: { jurisdiction: "APAC", currency: "AUD", type: "IBOR", day_count: "ACT/365F" }
+  SHIBOR: { jurisdiction: "APAC", currency: "CNY", type: "IBOR", day_count: "ACT/360" }
+  CORRA: { jurisdiction: "US", currency: "CAD", type: "RFR", day_count: "ACT/365F" }
+  LIBOR: { jurisdiction: "GLOBAL", currency: "MULTI", type: "LEGACY_IBOR", day_count: "ACT/360" }
+
+day_count_conventions:
+  - "ACT/ACT"
+  - "ACT/360"
+  - "ACT/365"
+  - "ACT/365F"
+  - "ACT/365L"
+  - "30/360"
+  - "30E/360"
+  - "30E+/360"
+  - "NL/360"
+  - "NL/365"
+  - "BUS/252"
+
+valuation_drivers:
+  price_spot_delta:
+    label: "Spot / Underlying Price Move (Delta)"
+    formula: "Delta * dS"
+    inputs: ["spot_price_t_minus_1", "spot_price_t", "delta"]
+    sign_convention: "long_positive_on_up_move"
+    keywords: ["delta", "spot price", "underlying price", "hedge ratio", "delta hedging", "black-scholes", "moneyness"]
+
+  gamma_convexity:
+    label: "Second-Order Curvature (Gamma / Convexity)"
+    formula: "0.5 * Gamma * (dS)^2  or  0.5 * Convexity * (dy)^2 * PV"
+    inputs: ["gamma", "convexity", "spot_move", "yield_move"]
+    sign_convention: "long_gamma_or_convexity_positive"
+    keywords: ["gamma", "convexity", "gamma hedging", "second-order", "curvature", "taylor expansion"]
+
+  vol_vega:
+    label: "Implied Volatility Move (Vega / Vanna / Volga)"
+    formula: "Vega * dSigma + Vanna * dS * dSigma + 0.5 * Volga * (dSigma)^2"
+    inputs: ["implied_vol_t_minus_1", "implied_vol_t", "vega", "vanna", "volga", "vol_skew"]
+    sign_convention: "long_vol_positive_on_vol_up"
+    keywords: ["vega", "implied volatility", "volatility smile", "volatility skew", "volatility surface", "vanna", "volga", "vomma", "stochastic volatility", "local volatility", "heston", "sabr"]
+
+  theta_time_decay:
+    label: "Time Decay / Theta / Pull-to-Par"
+    formula: "Theta * dt"
+    inputs: ["theta", "valuation_date_t_minus_1", "valuation_date_t", "day_count"]
+    sign_convention: "long_option_typically_negative"
+    keywords: ["theta", "time decay", "pull to par", "passage of time", "charm", "decay"]
+
+  ir_dv01:
+    label: "Interest Rate Curve Move (DV01 / PV01 / KRD / Rho)"
+    formula: "-DV01 * dY_bp  or  Rho * dr"
+    inputs: ["yield_curve_t_minus_1", "yield_curve_t", "dv01", "pv01", "key_rate_duration", "rho", "discount_factor"]
+    sign_convention: "long_duration_negative_on_yield_up"
+    keywords: ["dv01", "pv01", "rho", "modified duration", "effective duration", "macaulay duration", "key-rate duration", "discount curve", "ois discounting", "zero curve", "forward curve", "yield curve", "par rate", "swap rate", "yield to maturity", "ytm", "parallel shift", "steepening", "flattening", "butterfly shift"]
+
+  credit_cs01:
+    label: "Credit Spread & Default Move (CS01 / JTD)"
+    formula: "-CS01 * dSpread_bp + JTD"
+    inputs: ["credit_spread_t_minus_1", "credit_spread_t", "cs01", "recovery_rate", "default_probability", "hazard_rate"]
+    sign_convention: "long_credit_risk_negative_on_widening"
+    keywords: ["cs01", "cr01", "credit spread", "z-spread", "g-spread", "i-spread", "oas", "option-adjusted spread", "asset-swap spread", "discount margin", "spread duration", "hazard rate", "probability of default", "recovery rate", "loss given default", "jump-to-default", "jtd"]
+
+  fx_translation:
+    label: "FX Spot & Cross-Currency Translation"
+    formula: "MV_local * (FX_t - FX_t_minus_1) + FX_Delta * dFX"
+    inputs: ["fx_spot_t_minus_1", "fx_spot_t", "fx_forward_points", "xccy_basis", "reporting_currency"]
+    sign_convention: "positive_when_local_ccy_strengthens"
+    keywords: ["fx delta", "fx translation", "exchange rate", "fx forward", "forward points", "interest rate parity", "covered interest parity", "cross-currency basis", "revaluation", "quanto"]
+
+  carry_accrual:
+    label: "Carry, Coupon Accrual, Dividend & Funding"
+    formula: "Accrued_t - Accrued_t_minus_1 + Coupon_Paid + Dividend - Funding_Cost"
+    inputs: ["accrued_interest", "coupon_rate", "day_count", "repo_rate", "dividend", "borrow_fee"]
+    sign_convention: "net_income_positive"
+    keywords: ["accrued interest", "carry", "clean price", "dirty price", "full price", "funding cost", "repo rate", "dividend", "cost of carry", "borrow fee", "securities lending", "libor-ois", "financing"]
+
+  roll_down:
+    label: "Curve Roll-Down & Futures Roll"
+    formula: "PV(curve_t_minus_1, t) - PV(curve_t_minus_1, t_minus_1) - Carry"
+    inputs: ["curve_shape", "time_step", "futures_basis", "conversion_factor"]
+    sign_convention: "positive_on_upward_sloping_curve"
+    keywords: ["roll down", "rolldown", "roll-down", "futures roll", "basis convergence", "conversion factor", "implied repo rate", "net basis", "carry and roll"]
+
+  commodity_curve:
+    label: "Commodity Convenience Yield, Storage & Curve Shape"
+    formula: "F = S * exp((r + u - y) * T)"
+    inputs: ["spot_price", "storage_cost", "convenience_yield", "forward_curve"]
+    sign_convention: "positive_on_backwardation_roll"
+    keywords: ["convenience yield", "storage cost", "contango", "backwardation", "normal backwardation", "commodity curve", "seasonality", "crack spread", "spark spread", "delivery location", "basis risk"]
+
+  margin_collateral:
+    label: "Variation Margin, Initial Margin & Collateral"
+    formula: "VM_t - VM_t_minus_1 + IM_Funding + Collateral_Haircut_Adj"
+    inputs: ["variation_margin", "initial_margin", "haircut", "csa_threshold", "mta", "collateral_balance"]
+    sign_convention: "cash_received_positive"
+    keywords: ["variation margin", "initial margin", "margin call", "mark-to-market", "collateral", "haircut", "csa", "credit support annex", "simm", "clearinghouse", "ccp", "daily settlement", "threshold", "minimum transfer amount"]
+
+  corporate_action_lifecycle:
+    label: "Lifecycle Events & Corporate Actions"
+    formula: "Cashflow_Event + Exercise_Payoff + Reset_Adj + Prepayment_Effect"
+    inputs: ["event_type", "effective_date", "fixings", "exercise_indicator", "prepayment_cpr_psa"]
+    sign_convention: "cash_in_positive_net_of_mv_drop"
+    keywords: ["corporate action", "coupon payment", "maturity", "redemption", "callable", "puttable", "exercise", "assignment", "expiry", "early exercise", "fixing", "reset", "amortization", "prepayment", "cpr", "psa", "restructuring", "default event", "credit event", "dividend"]
+
+  xva_adjustment:
+    label: "Valuation Adjustments (CVA / DVA / FVA / MVA / KVA)"
+    formula: "dXVA = dCVA + dDVA + dFVA + dMVA + dKVA"
+    inputs: ["cva", "dva", "fva", "mva", "kva", "counterparty_spread", "expected_positive_exposure"]
+    sign_convention: "cva_cost_negative_dva_benefit_positive"
+    keywords: ["cva", "dva", "fva", "mva", "kva", "xva", "credit valuation adjustment", "debt valuation adjustment", "funding valuation adjustment", "wrong-way risk", "expected positive exposure", "epe", "potential future exposure", "pfe", "netting"]
+
+  model_unexplained_residual:
+    label: "Model Calibration & Unexplained Residual"
+    formula: "Residual = Observed_Delta_MV - Sum(Attributed_Drivers)"
+    inputs: ["observed_delta_mv", "attributed_delta_mv", "tolerance_threshold"]
+    sign_convention: "observed_minus_attributed"
+    keywords: ["reconciliation", "p&l explain", "pnl explain", "unexplained", "residual", "attribution", "calibration", "model risk", "mark-to-model", "independent price verification", "ipv", "prudent valuation"]

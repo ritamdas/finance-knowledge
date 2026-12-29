@@ -1,0 +1,75 @@
+{
+  "timestamp": "2026-12-22T15:09:52.050098+00:00",
+  "sources_processed": 307,
+  "new_entities_added": 0,
+  "new_relations_added": 6590,
+  "total_entities": 8207,
+  "total_relations": 29676,
+  "entity_types": {
+    "AssetClass": 9,
+    "CalculationMethod": 3153,
+    "Concept": 4686,
+    "DayCountConvention": 6,
+    "EvidenceDocument": 208,
+    "Instrument": 112,
+    "Jurisdiction": 4,
+    "ReferenceRate": 15,
+    "ValuationDriver": 14
+  },
+  "relation_types": {
+    "APPLICABLE_IN": 519,
+    "BELONGS_TO_ASSET_CLASS": 3744,
+    "DERIVES_FROM": 3718,
+    "DRIVEN_BY": 64,
+    "ISSUED_BY": 985,
+    "PART_OF": 5572,
+    "REFERENCES_RATE": 142,
+    "SUPPORTED_BY": 14781,
+    "USES_DAY_COUNT": 151
+  },
+  "mas_asset_class_mentions": {
+    "fixed_income": 25561,
+    "equity": 18524,
+    "futures_forwards": 13526,
+    "commodities": 7146,
+    "options": 6181,
+    "cash_fx": 3340,
+    "credit_derivatives": 2986,
+    "rates_derivatives": 2977,
+    "loans": 135
+  },
+  "mas_valuation_driver_mentions": {
+    "corporate_action_lifecycle": 13185,
+    "ir_dv01": 7885,
+    "price_spot_delta": 6207,
+    "carry_accrual": 5725,
+    "gamma_convexity": 3824,
+    "margin_collateral": 3769,
+    "credit_cs01": 3119,
+    "fx_translation": 2751,
+    "vol_vega": 2246,
+    "theta_time_decay": 1395,
+    "model_unexplained_residual": 1318,
+    "xva_adjustment": 1211,
+    "roll_down": 631,
+    "commodity_curve": 490
+  },
+  "mas_jurisdiction_mentions": {
+    "US": 15742,
+    "EMEA": 4589,
+    "GLOBAL": 4536,
+    "APAC": 2715
+  },
+  "mas_reference_rate_mentions": {
+    "LIBOR": 2369,
+    "SOFR": 376,
+    "EURIBOR": 79,
+    "SONIA": 49,
+    "TIBOR": 38,
+    "CORRA": 17,
+    "SARON": 12,
+    "BBSW": 4,
+    "ESTR": 4,
+    "EFFR": 3
+  }
+}

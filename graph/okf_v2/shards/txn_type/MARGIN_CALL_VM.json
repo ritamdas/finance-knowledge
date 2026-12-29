@@ -1,0 +1,12 @@
+{
+  "txn_code": "MARGIN_CALL_VM",
+  "name": "Variation / Initial Margin Settlement",
+  "mv_effect": "Cleared derivative/future MV resets toward 0 as VM settles",
+  "cash_effect": "Cash collateral balance changes by VM paid/received",
+  "double_counting_guard": "Reconcile VM cash movement directly against daily MTM change — never add both as P&L",
+  "relevant_drivers": [
+    "margin_collateral",
+    "price_spot_delta",
+    "ir_dv01"
+  ]
+}

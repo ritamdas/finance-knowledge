@@ -1,0 +1,71 @@
+# OKF Knowledge Base Configuration
+# Global Fixed Income Knowledge Base
+
+ingestion:
+  chapters_dir: "data/chapters"
+  text_dir: "data/texts"
+  out_dir: "kb"
+  generate_neo4j: true
+
+  # Entity types to extract from markdown
+  extract:
+    instruments: true
+    day_count_conventions: true
+    calculation_methods: true
+    concepts: true
+    sections: true
+
+  # Deduplication
+  dedup:
+    enabled: true
+    strategy: "canonical_name"  # map surface forms to canonical IDs
+
+  # Output formats
+  output:
+    jsonl: true
+    neo4j_cypher: true
+    chroma_documents: true
+    markdown_index: true
+
+sources:
+  # FINRA (from https://www.finra.org/finra-data/fixed-income)
+  finra:
+    enabled: true
+    url: "https://www.finra.org/finra-data/fixed-income"
+    user_agreement: "https://www.finra.org/finra-data/fixed-income/user-agreement"
+    data_glossary: "https://www.finra.org/finra-data/fixed-income/data-glossary"
+    login_required: true
+    commercial_use: false
+    instrument_scope:
+      - corporate bonds
+      - agency bonds
+      - treasury securities
+      - abs
+      - cmo
+      - mbs
+      - tba
+    blueprint_section: "5.2 US sources"
+
+  # Local files
+  local_files:
+    - path: "C:\mas\fixed-income-practice-and-theory\chapters"
+      type: "markdown_chapters"
+    - path: "C:\mas\fixed_income_securities.txt"
+      type: "plain_text"
+    - path: "C:\mas\Global_Fixed_Income_Knowledge_Base_Blueprint.pdf"
+      type: "pdf"
+
+neo4j:
+  uri: "bolt://localhost:7687"
+  user: "neo4j"
+  password: "change_me"
+  database: "neo4j"
+
+chroma:
+  persist_directory: "./kb/chroma_db"
+  collection_name: "fixed-income-kb"
+
+pdf:
+  extract_text: true
+  extract_tables: true
+  ocr_scanned: true

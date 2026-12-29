@@ -1,0 +1,30 @@
+{
+  "code_prefix": "OPT_FX",
+  "name": "FX Option",
+  "asset_class": "options",
+  "jurisdiction": "GLOBAL",
+  "default_rate": "SOFR",
+  "default_day_count": "ACT/360",
+  "expected_drivers": [
+    "price_spot_delta",
+    "gamma_convexity",
+    "vol_vega",
+    "theta_time_decay",
+    "ir_dv01",
+    "carry_accrual",
+    "fx_translation",
+    "corporate_action_lifecycle",
+    "margin_collateral"
+  ],
+  "driver_formulas": {
+    "price_spot_delta": "Delta * dS",
+    "gamma_convexity": "0.5 * Gamma * (dS)^2  or  0.5 * Convexity * (dy)^2 * PV",
+    "vol_vega": "Vega * dSigma + Vanna * dS * dSigma + 0.5 * Volga * (dSigma)^2",
+    "theta_time_decay": "Theta * dt",
+    "ir_dv01": "-DV01 * dY_bp  or  Rho * dr",
+    "carry_accrual": "Accrued_t - Accrued_t_minus_1 + Coupon_Paid + Dividend - Funding_Cost",
+    "fx_translation": "MV_local * (FX_t - FX_t_minus_1) + FX_Delta * dFX",
+    "corporate_action_lifecycle": "Cashflow_Event + Exercise_Payoff + Reset_Adj + Prepayment_Effect",
+    "margin_collateral": "VM_t - VM_t_minus_1 + IM_Funding + Collateral_Haircut_Adj"
+  }
+}

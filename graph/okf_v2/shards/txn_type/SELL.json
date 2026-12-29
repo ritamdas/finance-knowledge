@@ -1,0 +1,12 @@
+{
+  "txn_code": "SELL",
+  "name": "Sell / Close Long",
+  "mv_effect": "MV decreases by disposed position T-1 MV; realized P&L = trade proceeds - T-1 MV",
+  "cash_effect": "Cash increases by settlement proceeds",
+  "double_counting_guard": "Do not report both full MV drop and realized P&L separately without bridging cash",
+  "relevant_drivers": [
+    "price_spot_delta",
+    "carry_accrual",
+    "fx_translation"
+  ]
+}

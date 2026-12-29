@@ -1,0 +1,33 @@
+[project]
+name = "okf-kb"
+version = "0.1.0"
+description = "Open Knowledge Format (OKF) Knowledge Base for Global Fixed Income — T/T-1 market-value movement attribution"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "RITAM" }]
+license = { text = "MIT" }
+dependencies = [
+    "pyyaml>=6.0",
+    "jsonschema>=4.0",
+    "pathspec>=0.12",
+]
+
+[project.optional-dependencies]
+neo4j = ["neo4j>=5.0"]
+chromadb = ["chromadb>=0.4.0"]
+pymupdf = ["pymupdf>=1.23.0"]
+camelot = ["camelot-py[cv]>=0.10.1"]
+pytesseract = ["pytesseract>=0.3.10"]
+pillow = ["Pillow>=10.0"]
+dev = ["pytest>=7.0", "black>=23.0", "ruff>=0.1.0"]
+
+[project.scripts]
+okf-ingest = "okf_kb.cli:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["okf_kb*"]

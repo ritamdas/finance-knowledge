@@ -1,0 +1,12 @@
+{
+  "txn_code": "EXPIRY",
+  "name": "Option / Future Expiry",
+  "mv_effect": "Derivative MV settles to final intrinsic payoff (or 0 if OTM)",
+  "cash_effect": "Cash settles final payoff / variation margin",
+  "double_counting_guard": "Ensure final VM sweep is not double-counted with MTM settlement",
+  "relevant_drivers": [
+    "corporate_action_lifecycle",
+    "theta_time_decay",
+    "margin_collateral"
+  ]
+}

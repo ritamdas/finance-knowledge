@@ -1,0 +1,255 @@
+{
+  "format": "Open Knowledge Format (OKF)",
+  "schema_version": "2.1",
+  "domain": "multi_asset_class",
+  "build_hash": "3a5a0d357aa98cce",
+  "built_at": "2026-12-22T16:46:25.245987+00:00",
+  "totals": {
+    "nodes": 8345,
+    "edges": 19946,
+    "asset_classes": 9,
+    "txn_types": 14,
+    "position_codes": 19
+  },
+  "jurisdictions": [
+    "US",
+    "EMEA",
+    "APAC",
+    "GLOBAL"
+  ],
+  "paths": {
+    "hot_index": "shards/_index_compact.json",
+    "nodes": "nodes/nodes.jsonl",
+    "edges": "edges/edges.jsonl",
+    "sqlite_index": "indexes/okf_graph.sqlite",
+    "neo4j_cypher": "neo4j_mas_v2.cypher",
+    "validation_report": "validation_report.json"
+  },
+  "shards": {
+    "asset_class": {
+      "equity": {
+        "path": "shards/asset_class/equity.json",
+        "bytes": 7326,
+        "est_tokens_full": 1193,
+        "est_tokens_compact": 116
+      },
+      "fixed_income": {
+        "path": "shards/asset_class/fixed_income.json",
+        "bytes": 11587,
+        "est_tokens_full": 1899,
+        "est_tokens_compact": 191
+      },
+      "rates_derivatives": {
+        "path": "shards/asset_class/rates_derivatives.json",
+        "bytes": 12564,
+        "est_tokens_full": 2094,
+        "est_tokens_compact": 218
+      },
+      "credit_derivatives": {
+        "path": "shards/asset_class/credit_derivatives.json",
+        "bytes": 10049,
+        "est_tokens_full": 1652,
+        "est_tokens_compact": 169
+      },
+      "options": {
+        "path": "shards/asset_class/options.json",
+        "bytes": 12869,
+        "est_tokens_full": 2158,
+        "est_tokens_compact": 213
+      },
+      "futures_forwards": {
+        "path": "shards/asset_class/futures_forwards.json",
+        "bytes": 11326,
+        "est_tokens_full": 1895,
+        "est_tokens_compact": 199
+      },
+      "commodities": {
+        "path": "shards/asset_class/commodities.json",
+        "bytes": 11857,
+        "est_tokens_full": 1967,
+        "est_tokens_compact": 185
+      },
+      "cash_fx": {
+        "path": "shards/asset_class/cash_fx.json",
+        "bytes": 9051,
+        "est_tokens_full": 1492,
+        "est_tokens_compact": 143
+      },
+      "loans": {
+        "path": "shards/asset_class/loans.json",
+        "bytes": 8626,
+        "est_tokens_full": 1428,
+        "est_tokens_compact": 154
+      }
+    },
+    "txn_type": {
+      "BUY": {
+        "path": "shards/txn_type/BUY.json",
+        "bytes": 487,
+        "est_tokens": 108
+      },
+      "SELL": {
+        "path": "shards/txn_type/SELL.json",
+        "bytes": 430,
+        "est_tokens": 94
+      },
+      "COUPON_PAYMENT": {
+        "path": "shards/txn_type/COUPON_PAYMENT.json",
+        "bytes": 436,
+        "est_tokens": 97
+      },
+      "DIVIDEND": {
+        "path": "shards/txn_type/DIVIDEND.json",
+        "bytes": 425,
+        "est_tokens": 92
+      },
+      "REDEMPTION_MATURITY": {
+        "path": "shards/txn_type/REDEMPTION_MATURITY.json",
+        "bytes": 450,
+        "est_tokens": 99
+      },
+      "AMORTIZATION_PREPAY": {
+        "path": "shards/txn_type/AMORTIZATION_PREPAY.json",
+        "bytes": 440,
+        "est_tokens": 96
+      },
+      "EXERCISE_ASSIGNMENT": {
+        "path": "shards/txn_type/EXERCISE_ASSIGNMENT.json",
+        "bytes": 492,
+        "est_tokens": 109
+      },
+      "EXPIRY": {
+        "path": "shards/txn_type/EXPIRY.json",
+        "bytes": 423,
+        "est_tokens": 92
+      },
+      "REPO_OPEN_CLOSE": {
+        "path": "shards/txn_type/REPO_OPEN_CLOSE.json",
+        "bytes": 447,
+        "est_tokens": 98
+      },
+      "MARGIN_CALL_VM": {
+        "path": "shards/txn_type/MARGIN_CALL_VM.json",
+        "bytes": 454,
+        "est_tokens": 99
+      },
+      "RATE_RESET_FIXING": {
+        "path": "shards/txn_type/RATE_RESET_FIXING.json",
+        "bytes": 443,
+        "est_tokens": 97
+      },
+      "FX_SETTLEMENT": {
+        "path": "shards/txn_type/FX_SETTLEMENT.json",
+        "bytes": 434,
+        "est_tokens": 95
+      },
+      "CREDIT_EVENT": {
+        "path": "shards/txn_type/CREDIT_EVENT.json",
+        "bytes": 422,
+        "est_tokens": 92
+      },
+      "NOVATION_UNWIND": {
+        "path": "shards/txn_type/NOVATION_UNWIND.json",
+        "bytes": 385,
+        "est_tokens": 82
+      }
+    },
+    "position_code": {
+      "FI_UST": {
+        "path": "shards/position_code/FI_UST.json",
+        "bytes": 1001,
+        "est_tokens": 211
+      },
+      "FI_CORP": {
+        "path": "shards/position_code/FI_CORP.json",
+        "bytes": 999,
+        "est_tokens": 211
+      },
+      "FI_MBS": {
+        "path": "shards/position_code/FI_MBS.json",
+        "bytes": 1000,
+        "est_tokens": 211
+      },
+      "FI_GILT": {
+        "path": "shards/position_code/FI_GILT.json",
+        "bytes": 996,
+        "est_tokens": 210
+      },
+      "FI_BUND": {
+        "path": "shards/position_code/FI_BUND.json",
+        "bytes": 1007,
+        "est_tokens": 213
+      },
+      "FI_JGB": {
+        "path": "shards/position_code/FI_JGB.json",
+        "bytes": 1009,
+        "est_tokens": 213
+      },
+      "EQ_CASH": {
+        "path": "shards/position_code/EQ_CASH.json",
+        "bytes": 658,
+        "est_tokens": 139
+      },
+      "EQ_EMEA": {
+        "path": "shards/position_code/EQ_EMEA.json",
+        "bytes": 659,
+        "est_tokens": 139
+      },
+      "EQ_APAC": {
+        "path": "shards/position_code/EQ_APAC.json",
+        "bytes": 660,
+        "est_tokens": 139
+      },
+      "OPT_EQ": {
+        "path": "shards/position_code/OPT_EQ.json",
+        "bytes": 1108,
+        "est_tokens": 235
+      },
+      "OPT_FX": {
+        "path": "shards/position_code/OPT_FX.json",
+        "bytes": 1099,
+        "est_tokens": 233
+      },
+      "FUT_BOND": {
+        "path": "shards/position_code/FUT_BOND.json",
+        "bytes": 1031,
+        "est_tokens": 219
+      },
+      "FUT_CMD": {
+        "path": "shards/position_code/FUT_CMD.json",
+        "bytes": 1034,
+        "est_tokens": 220
+      },
+      "CMD_SWAP": {
+        "path": "shards/position_code/CMD_SWAP.json",
+        "bytes": 995,
+        "est_tokens": 210
+      },
+      "DER_IRS": {
+        "path": "shards/position_code/DER_IRS.json",
+        "bytes": 1111,
+        "est_tokens": 236
+      },
+      "DER_XCCY": {
+        "path": "shards/position_code/DER_XCCY.json",
+        "bytes": 1111,
+        "est_tokens": 236
+      },
+      "DER_CDS": {
+        "path": "shards/position_code/DER_CDS.json",
+        "bytes": 899,
+        "est_tokens": 189
+      },
+      "CASH_REPO": {
+        "path": "shards/position_code/CASH_REPO.json",
+        "bytes": 780,
+        "est_tokens": 166
+      },
+      "LOAN_TL": {
+        "path": "shards/position_code/LOAN_TL.json",
+        "bytes": 838,
+        "est_tokens": 177
+      }
+    }
+  }
+}

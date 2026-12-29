@@ -1,0 +1,43 @@
+{
+  "schema_version": "2.1",
+  "build_hash": "3a5a0d357aa98cce",
+  "validated_at": "2026-12-22T16:46:25.245987+00:00",
+  "valid_nodes": 8345,
+  "valid_edges": 19946,
+  "repaired_evidence_links": 422,
+  "dropped_unknown_nodes": 0,
+  "duplicate_nodes_removed": 0,
+  "dropped_unknown_edges": 0,
+  "dropped_dangling_edges": 9790,
+  "duplicate_edges_removed": 0,
+  "hot_index_bytes": 14900,
+  "sqlite_size_bytes": 9383936,
+  "manifest_est_tokens": 1140,
+  "node_types": {
+    "AssetClass": 9,
+    "CalculationMethod": 3153,
+    "Concept": 4686,
+    "DayCountConvention": 6,
+    "EvidenceDocument": 313,
+    "Instrument": 112,
+    "Jurisdiction": 4,
+    "PositionCode": 19,
+    "ReferenceRate": 15,
+    "TransactionType": 14,
+    "ValuationDriver": 14
+  },
+  "edge_types": {
+    "APPLICABLE_IN": 519,
+    "APPLIES_TO_TXN_TYPE": 41,
+    "BELONGS_TO_ASSET_CLASS": 3744,
+    "DERIVES_FROM": 3718,
+    "DRIVEN_BY": 64,
+    "ISSUED_BY": 985,
+    "MAPS_POSITION_CODE": 19,
+    "PART_OF": 5572,
+    "REFERENCES_RATE": 142,
+    "SUPPORTED_BY": 4991,
+    "USES_DAY_COUNT": 151
+  },
+  "integrity_status": "PASS"
+}

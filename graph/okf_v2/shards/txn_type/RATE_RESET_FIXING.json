@@ -1,0 +1,12 @@
+{
+  "txn_code": "RATE_RESET_FIXING",
+  "name": "Floating Rate Reset / Fixing",
+  "mv_effect": "Next-period coupon locks at new benchmark fixing (SOFR/ESTR/SONIA/TONA)",
+  "cash_effect": "No cash on reset date; future cashflow updates",
+  "double_counting_guard": "Apply fixing change only once via front-stub discount curve / carry",
+  "relevant_drivers": [
+    "corporate_action_lifecycle",
+    "ir_dv01",
+    "carry_accrual"
+  ]
+}

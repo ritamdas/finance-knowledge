@@ -1,0 +1,398 @@
+{
+  "asset_class": "credit_derivatives",
+  "label": "Credit Derivatives",
+  "domain": "derivatives",
+  "description": "Single-name CDS, CDX/iTraxx indices, CDS options, tranches, CLNs",
+  "primary_drivers": [
+    "credit_cs01",
+    "ir_dv01",
+    "vol_vega",
+    "theta_time_decay",
+    "carry_accrual",
+    "corporate_action_lifecycle",
+    "xva_adjustment"
+  ],
+  "driver_formulas": {
+    "credit_cs01": "-CS01 * dSpread_bp + JTD",
+    "ir_dv01": "-DV01 * dY_bp  or  Rho * dr",
+    "vol_vega": "Vega * dSigma + Vanna * dS * dSigma + 0.5 * Volga * (dSigma)^2",
+    "theta_time_decay": "Theta * dt",
+    "carry_accrual": "Accrued_t - Accrued_t_minus_1 + Coupon_Paid + Dividend - Funding_Cost",
+    "corporate_action_lifecycle": "Cashflow_Event + Exercise_Payoff + Reset_Adj + Prepayment_Effect",
+    "xva_adjustment": "dXVA = dCVA + dDVA + dFVA + dMVA + dKVA"
+  },
+  "driver_details": {
+    "credit_cs01": {
+      "label": "Credit Spread & Default Move (CS01 / JTD)",
+      "formula": "-CS01 * dSpread_bp + JTD",
+      "sign_convention": "long_credit_risk_negative_on_widening",
+      "inputs": [
+        "credit_spread_t_minus_1",
+        "credit_spread_t",
+        "cs01",
+        "recovery_rate",
+        "default_probability",
+        "hazard_rate"
+      ]
+    },
+    "ir_dv01": {
+      "label": "Interest Rate Curve Move (DV01 / PV01 / KRD / Rho)",
+      "formula": "-DV01 * dY_bp  or  Rho * dr",
+      "sign_convention": "long_duration_negative_on_yield_up",
+      "inputs": [
+        "yield_curve_t_minus_1",
+        "yield_curve_t",
+        "dv01",
+        "pv01",
+        "key_rate_duration",
+        "rho",
+        "discount_factor"
+      ]
+    },
+    "vol_vega": {
+      "label": "Implied Volatility Move (Vega / Vanna / Volga)",
+      "formula": "Vega * dSigma + Vanna * dS * dSigma + 0.5 * Volga * (dSigma)^2",
+      "sign_convention": "long_vol_positive_on_vol_up",
+      "inputs": [
+        "implied_vol_t_minus_1",
+        "implied_vol_t",
+        "vega",
+        "vanna",
+        "volga",
+        "vol_skew"
+      ]
+    },
+    "theta_time_decay": {
+      "label": "Time Decay / Theta / Pull-to-Par",
+      "formula": "Theta * dt",
+      "sign_convention": "long_option_typically_negative",
+      "inputs": [
+        "theta",
+        "valuation_date_t_minus_1",
+        "valuation_date_t",
+        "day_count"
+      ]
+    },
+    "carry_accrual": {
+      "label": "Carry, Coupon Accrual, Dividend & Funding",
+      "formula": "Accrued_t - Accrued_t_minus_1 + Coupon_Paid + Dividend - Funding_Cost",
+      "sign_convention": "net_income_positive",
+      "inputs": [
+        "accrued_interest",
+        "coupon_rate",
+        "day_count",
+        "repo_rate",
+        "dividend",
+        "borrow_fee"
+      ]
+    },
+    "corporate_action_lifecycle": {
+      "label": "Lifecycle Events & Corporate Actions",
+      "formula": "Cashflow_Event + Exercise_Payoff + Reset_Adj + Prepayment_Effect",
+      "sign_convention": "cash_in_positive_net_of_mv_drop",
+      "inputs": [
+        "event_type",
+        "effective_date",
+        "fixings",
+        "exercise_indicator",
+        "prepayment_cpr_psa"
+      ]
+    },
+    "xva_adjustment": {
+      "label": "Valuation Adjustments (CVA / DVA / FVA / MVA / KVA)",
+      "formula": "dXVA = dCVA + dDVA + dFVA + dMVA + dKVA",
+      "sign_convention": "cva_cost_negative_dva_benefit_positive",
+      "inputs": [
+        "cva",
+        "dva",
+        "fva",
+        "mva",
+        "kva",
+        "counterparty_spread",
+        "expected_positive_exposure"
+      ]
+    }
+  },
+  "reference_rates": {
+    "US": [
+      {
+        "name": "SOFR",
+        "currency": "USD",
+        "type": "RFR",
+        "day_count": "ACT/360"
+      },
+      {
+        "name": "EFFR",
+        "currency": "USD",
+        "type": "RFR",
+        "day_count": "ACT/360"
+      },
+      {
+        "name": "OBFR",
+        "currency": "USD",
+        "type": "RFR",
+        "day_count": "ACT/360"
+      },
+      {
+        "name": "CORRA",
+        "currency": "CAD",
+        "type": "RFR",
+        "day_count": "ACT/365F"
+      }
+    ],
+    "EMEA": [
+      {
+        "name": "ESTR",
+        "currency": "EUR",
+        "type": "RFR",
+        "day_count": "ACT/360"
+      },
+      {
+        "name": "EURIBOR",
+        "currency": "EUR",
+        "type": "IBOR",
+        "day_count": "ACT/360"
+      },
+      {
+        "name": "SONIA",
+        "currency": "GBP",
+        "type": "RFR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "SARON",
+        "currency": "CHF",
+        "type": "RFR",
+        "day_count": "ACT/360"
+      }
+    ],
+    "APAC": [
+      {
+        "name": "TONA",
+        "currency": "JPY",
+        "type": "RFR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "TIBOR",
+        "currency": "JPY",
+        "type": "IBOR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "HIBOR",
+        "currency": "HKD",
+        "type": "IBOR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "SORA",
+        "currency": "SGD",
+        "type": "RFR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "BBSW",
+        "currency": "AUD",
+        "type": "IBOR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "SHIBOR",
+        "currency": "CNY",
+        "type": "IBOR",
+        "day_count": "ACT/360"
+      }
+    ],
+    "GLOBAL": [
+      {
+        "name": "LIBOR",
+        "currency": "MULTI",
+        "type": "LEGACY_IBOR",
+        "day_count": "ACT/360"
+      }
+    ]
+  },
+  "top_instruments": [
+    {
+      "id": "INSTRUMENT-0007",
+      "name": "Cds",
+      "type": "cds"
+    },
+    {
+      "id": "INSTRUMENT-0045",
+      "name": "Range Accrual",
+      "type": "range accrual"
+    },
+    {
+      "id": "INSTRUMENT-0046",
+      "name": "Bund",
+      "type": "bund"
+    },
+    {
+      "id": "INSTRUMENT-0047",
+      "name": "Buy/Sell Back",
+      "type": "buy/sell back"
+    },
+    {
+      "id": "INSTRUMENT-0048",
+      "name": "Credit-Linked",
+      "type": "credit-linked"
+    },
+    {
+      "id": "INSTRUMENT-0049",
+      "name": "Exchangeable",
+      "type": "exchangeable"
+    },
+    {
+      "id": "INSTRUMENT-0050",
+      "name": "Sequential",
+      "type": "sequential"
+    },
+    {
+      "id": "INSTRUMENT-0051",
+      "name": "Rmbs",
+      "type": "rmbs"
+    },
+    {
+      "id": "INSTRUMENT-0077",
+      "name": "Credit Spread Option",
+      "type": "credit spread option"
+    },
+    {
+      "id": "INSTRUMENT-0078",
+      "name": "Nth-To-Default",
+      "type": "nth-to-default"
+    },
+    {
+      "id": "INSTRUMENT-0005",
+      "name": "Future",
+      "type": "future"
+    },
+    {
+      "id": "INSTRUMENT-0006",
+      "name": "Callable",
+      "type": "callable"
+    },
+    {
+      "id": "INSTRUMENT-0032",
+      "name": "Cmbs",
+      "type": "cmbs"
+    },
+    {
+      "id": "INSTRUMENT-0062",
+      "name": "Ctd",
+      "type": "ctd"
+    },
+    {
+      "id": "INSTRUMENT-0064",
+      "name": "Aluminum",
+      "type": "aluminum"
+    },
+    {
+      "id": "INSTRUMENT-0065",
+      "name": "Reverse Repo",
+      "type": "reverse repo"
+    }
+  ],
+  "evidence_summary": {
+    "credit_cs01": [
+      {
+        "source": "fixed_income_securities.txt",
+        "mentions": 427
+      },
+      {
+        "source": "chapter_08_spreads_101.md",
+        "mentions": 271
+      },
+      {
+        "source": "chapter_52_credit_trading_strategies.md",
+        "mentions": 271
+      }
+    ],
+    "ir_dv01": [
+      {
+        "source": "fixed_income_securities.txt",
+        "mentions": 1052
+      },
+      {
+        "source": "Bruce Tuckman Fixed Income Seucrities.pdf",
+        "mentions": 574
+      },
+      {
+        "source": "chapter_11_dv01_pv01_definitions_computation.md",
+        "mentions": 390
+      }
+    ],
+    "vol_vega": [
+      {
+        "source": "Option Spread Strategies - Trading Up, Down, and Sideways Markets 2009.pdf",
+        "mentions": 676
+      },
+      {
+        "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+        "mentions": 298
+      },
+      {
+        "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+        "mentions": 293
+      }
+    ],
+    "theta_time_decay": [
+      {
+        "source": "Option Spread Strategies - Trading Up, Down, and Sideways Markets 2009.pdf",
+        "mentions": 540
+      },
+      {
+        "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+        "mentions": 89
+      },
+      {
+        "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+        "mentions": 87
+      }
+    ],
+    "carry_accrual": [
+      {
+        "source": "fixed_income_securities.txt",
+        "mentions": 636
+      },
+      {
+        "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+        "mentions": 561
+      },
+      {
+        "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+        "mentions": 547
+      }
+    ],
+    "corporate_action_lifecycle": [
+      {
+        "source": "fixed_income_securities.txt",
+        "mentions": 2717
+      },
+      {
+        "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+        "mentions": 1409
+      },
+      {
+        "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+        "mentions": 1402
+      }
+    ],
+    "xva_adjustment": [
+      {
+        "source": "chapter_34_xva_overview.md",
+        "mentions": 406
+      },
+      {
+        "source": "chapter_32_counterparty_exposure_basics.md",
+        "mentions": 212
+      },
+      {
+        "source": "(Wiley Finance) John C. Hull-Risk Management and Financial Institutions-Wiley (2015).pdf",
+        "mentions": 209
+      }
+    ]
+  }
+}

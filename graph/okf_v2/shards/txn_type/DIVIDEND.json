@@ -1,0 +1,12 @@
+{
+  "txn_code": "DIVIDEND",
+  "name": "Equity Dividend",
+  "mv_effect": "Stock/option MV reflects ex-dividend price drop",
+  "cash_effect": "Cash/receivable increases by net dividend amount",
+  "double_counting_guard": "Align ex-date vs pay-date receivable so dividend is counted once across total return",
+  "relevant_drivers": [
+    "corporate_action_lifecycle",
+    "carry_accrual",
+    "price_spot_delta"
+  ]
+}

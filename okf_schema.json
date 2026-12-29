@@ -1,0 +1,185 @@
+{
+  "$schema": "https://opencode.ai/okf.schema.json",
+  "format": "Open Knowledge Format (OKF)",
+  "version": "2.0",
+  "domain": "multi_asset_class",
+  "description": "OKF v2.0 schema for Global Multi-Asset Class (MAS) Knowledge Graph — Equity, FICC (Fixed Income, Commodities, Cash/FX), Derivatives (Rates, Credit, Options, Futures/Forwards), and Loans across US/EMEA/APAC, optimized for T-1 vs T market-value verification and token-frugal MCP skill retrieval.",
+  "entity_types": {
+    "Instrument": {
+      "description": "Any multi-asset instrument (equity, bond, note, bill, swap, option, future, forward, loan, commodity, CDS, MBS, cash/FX)",
+      "required_properties": ["id", "name", "instrument_type", "currency"],
+      "optional_properties": ["issuer", "maturity", "coupon_rate", "coupon_frequency", "day_count", "isin", "cusip", "figi", "status", "asset_class", "sub_asset_class", "jurisdiction", "clearing_venue", "underlying"]
+    },
+    "Issuer": {
+      "description": "Legal entity that issues instruments",
+      "required_properties": ["id", "name", "sector", "domicile"],
+      "optional_properties": ["parent", "guarantor", "credit_rating"]
+    },
+    "Coupon": {
+      "description": "Coupon terms of an instrument",
+      "required_properties": ["id", "type", "rate", "frequency"],
+      "optional_properties": ["reset_index", "spread", "cap", "floor"]
+    },
+    "CashFlow": {
+      "description": "A single cash flow event",
+      "required_properties": ["id", "type", "amount", "currency", "payment_date"],
+      "optional_properties": ["accrual_period", "day_count"]
+    },
+    "DayCountConvention": {
+      "description": "Day count convention (ACT/360, ACT/ACT, ACT/365F, 30/360, 30E/360, BUS/252, etc.)",
+      "required_properties": ["id", "name"],
+      "optional_properties": ["description", "jurisdiction"]
+    },
+    "MarketConvention": {
+      "description": "Market convention (calendar, settlement, compounding, business-day rule)",
+      "required_properties": ["id", "name"],
+      "optional_properties": ["calendar", "settlement_days", "compounding", "business_day_rule"]
+    },
+    "YieldCurve": {
+      "description": "Yield/discount curve",
+      "required_properties": ["id", "curve_type", "currency", "valuation_date"],
+      "optional_properties": ["nodes", "methodology", "source"]
+    },
+    "Spread": {
+      "description": "Credit or benchmark spread",
+      "required_properties": ["id", "spread_type", "benchmark", "value", "units", "date"],
+      "optional_properties": ["instrument", "source"]
+    },
+    "MarketPrice": {
+      "description": "Observed market price",
+      "required_properties": ["id", "price", "timestamp", "source", "side"],
+      "optional_properties": ["clean_dirty", "instrument", "venue"]
+    },
+    "CreditRating": {
+      "description": "Credit rating from an agency",
+      "required_properties": ["id", "agency", "rating", "effective_date"],
+      "optional_properties": ["outlook", "instrument", "issuer"]
+    },
+    "CorporateAction": {
+      "description": "Corporate action event (call, tender, maturity, restructuring)",
+      "required_properties": ["id", "event_type", "effective_date"],
+      "optional_properties": ["consideration", "ratio", "status", "affected_instruments"]
+    },
+    "CalculationMethod": {
+      "description": "Deterministic calculation formula/method",
+      "required_properties": ["id", "name", "formula"],
+      "optional_properties": ["inputs", "assumptions", "units", "rounding", "source", "version"]
+    },
+    "Position": {
+      "description": "Portfolio position at a point in time",
+      "required_properties": ["id", "instrument", "quantity", "nominal", "book_value", "market_value", "as_of_date"],
+      "optional_properties": ["factor", "status", "position_code"]
+    },
+    "Transaction": {
+      "description": "Trade or settlement transaction",
+      "required_properties": ["id", "trade_date", "settlement_date", "side", "quantity", "cash", "status"],
+      "optional_properties": ["instrument", "price", "venue", "txn_type"]
+    },
+    "ValuationMovement": {
+      "description": "Attributed component of market-value change",
+      "required_properties": ["id", "driver", "amount", "currency", "sign", "method", "evidence"],
+      "optional_properties": ["confidence", "position", "instrument"]
+    },
+    "ReconciliationResult": {
+      "description": "Reconciliation outcome for an instrument",
+      "required_properties": ["id", "observed_delta", "attributed_delta", "residual", "confidence"],
+      "optional_properties": ["as_of_date", "position", "evidence_documents"]
+    },
+    "EvidenceDocument": {
+      "description": "Source document supporting a rule or calculation",
+      "required_properties": ["id", "publisher", "title", "url", "version", "date", "jurisdiction"],
+      "optional_properties": ["page", "section", "license", "checksum"]
+    },
+    "Concept": {
+      "description": "Abstract financial concept (duration, convexity, DV01, OAS, Greeks, etc.)",
+      "required_properties": ["id", "name", "definition"],
+      "optional_properties": ["formula", "units", "category"]
+    },
+    "AssetClass": {
+      "description": "Multi-asset class taxonomy node (equity, fixed_income, rates_derivatives, credit_derivatives, options, futures_forwards, commodities, cash_fx, loans)",
+      "required_properties": ["id", "name", "domain"],
+      "optional_properties": ["asset_class_key", "description", "primary_drivers"]
+    },
+    "Jurisdiction": {
+      "description": "Global market jurisdiction (US, EMEA, APAC, GLOBAL)",
+      "required_properties": ["id", "name", "region"],
+      "optional_properties": ["label", "currencies", "regulators"]
+    },
+    "ReferenceRate": {
+      "description": "Benchmark/reference interest rate (SOFR, ESTR, SONIA, TONA, EURIBOR, etc.)",
+      "required_properties": ["id", "name", "currency", "jurisdiction"],
+      "optional_properties": ["rate_type", "day_count"]
+    },
+    "ValuationDriver": {
+      "description": "T-1 vs T market-value movement attribution driver",
+      "required_properties": ["id", "name", "formula", "sign_convention"],
+      "optional_properties": ["driver_key", "inputs", "category", "asset_classes"]
+    },
+    "VolatilitySurface": {
+      "description": "Implied volatility surface/smile/cube",
+      "required_properties": ["id", "underlying", "valuation_date"],
+      "optional_properties": ["surface_type", "smile_model", "currency"]
+    },
+    "CollateralAgreement": {
+      "description": "CSA / margin / clearing collateral arrangement",
+      "required_properties": ["id", "name"],
+      "optional_properties": ["agreement_type", "threshold", "mta", "currency", "clearing_venue"]
+    },
+    "GreeksProfile": {
+      "description": "Sensitivity profile for a derivative or multi-asset position",
+      "required_properties": ["id", "instrument", "as_of_date"],
+      "optional_properties": ["delta", "gamma", "vega", "theta", "rho", "vanna", "volga", "dv01", "cs01"]
+    },
+    "TransactionType": {
+      "description": "Canonical trade or lifecycle transaction type rule for T-1 vs T attribution",
+      "required_properties": ["id", "name", "mv_effect", "cash_effect"],
+      "optional_properties": ["txn_code", "double_counting_guard", "relevant_drivers"]
+    },
+    "PositionCode": {
+      "description": "Desk/book position code mapping to asset class, convention, and verification rules",
+      "required_properties": ["id", "name", "asset_class"],
+      "optional_properties": ["code_prefix", "jurisdiction", "default_rate", "default_day_count", "primary_drivers"]
+    }
+  },
+  "relation_types": {
+    "ISSUED_BY": "Instrument -> Issuer",
+    "HAS_COUPON": "Instrument -> Coupon",
+    "REFERENCES_RATE": "Instrument/Document -> ReferenceRate",
+    "USES_DAY_COUNT": "Instrument/ReferenceRate/Document -> DayCountConvention",
+    "GENERATES_CASHFLOW": "Instrument/Coupon -> CashFlow",
+    "HAS_PRINCIPAL_SCHEDULE": "Instrument -> PrincipalSchedule",
+    "SUBJECT_TO": "Instrument -> CorporateAction",
+    "PRICED_USING": "Instrument -> CalculationMethod",
+    "DISCOUNTED_BY": "CashFlow -> YieldCurve",
+    "HAS_SPREAD": "Instrument -> Spread",
+    "HAS_OPTIONALITY": "Instrument -> EmbeddedOption",
+    "AFFECTS": "MarketEvent -> Position",
+    "EXPLAINS": "FinancialEvent -> ValuationMovement",
+    "SUPPORTED_BY": "Entity/Rule/Driver -> EvidenceDocument",
+    "APPLICABLE_IN": "Convention/Rate/Document -> Jurisdiction",
+    "VALID_DURING": "Term/Rule -> EffectivePeriod",
+    "HAS_MOVEMENT": "Position -> ValuationMovement",
+    "HAS_RECONCILIATION": "Position -> ReconciliationResult",
+    "DERIVES_FROM": "ValuationMovement -> CalculationMethod",
+    "CITES": "ReasoningStep -> EvidenceDocument",
+    "DUPLICATE_OF": "Entity -> CanonicalEntity",
+    "BELONGS_TO_ASSET_CLASS": "Instrument/PositionCode -> AssetClass",
+    "DRIVEN_BY": "AssetClass/Instrument -> ValuationDriver",
+    "REQUIRES_INPUT": "ValuationDriver/CalculationMethod -> Concept",
+    "SENSITIVE_TO": "Instrument/Position -> GreeksProfile/ValuationDriver",
+    "HEDGED_BY": "Instrument/Position -> Instrument",
+    "CLEARED_AT": "Instrument/CollateralAgreement -> Venue",
+    "HAS_GREEKS": "Position/Instrument -> GreeksProfile",
+    "HAS_UNDERLYING": "Derivative/Option/Future -> Instrument/AssetClass",
+    "PART_OF": "Concept/Section -> DocumentConcept",
+    "APPLIES_TO_TXN_TYPE": "ValuationDriver/Rule -> TransactionType",
+    "MAPS_POSITION_CODE": "PositionCode -> AssetClass"
+  },
+  "property_constraints": {
+    "id": "globally unique identifier prefixed by entity type",
+    "confidence": "Confirmed | Strong | Probable | Unresolved",
+    "sign": "positive | negative | neutral",
+    "units": "explicit units (bp, percent, currency, years, days)",
+    "detail_levels": "compact | standard | full (progressive disclosure for token budgeting)"
+  }
+}

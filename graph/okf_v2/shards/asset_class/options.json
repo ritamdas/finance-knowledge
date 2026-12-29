@@ -1,0 +1,494 @@
+{
+  "asset_class": "options",
+  "label": "Options",
+  "domain": "derivatives",
+  "description": "Exchange-traded and OTC vanilla and exotic options across all underlyings",
+  "primary_drivers": [
+    "price_spot_delta",
+    "gamma_convexity",
+    "vol_vega",
+    "theta_time_decay",
+    "ir_dv01",
+    "carry_accrual",
+    "fx_translation",
+    "corporate_action_lifecycle",
+    "margin_collateral"
+  ],
+  "driver_formulas": {
+    "price_spot_delta": "Delta * dS",
+    "gamma_convexity": "0.5 * Gamma * (dS)^2  or  0.5 * Convexity * (dy)^2 * PV",
+    "vol_vega": "Vega * dSigma + Vanna * dS * dSigma + 0.5 * Volga * (dSigma)^2",
+    "theta_time_decay": "Theta * dt",
+    "ir_dv01": "-DV01 * dY_bp  or  Rho * dr",
+    "carry_accrual": "Accrued_t - Accrued_t_minus_1 + Coupon_Paid + Dividend - Funding_Cost",
+    "fx_translation": "MV_local * (FX_t - FX_t_minus_1) + FX_Delta * dFX",
+    "corporate_action_lifecycle": "Cashflow_Event + Exercise_Payoff + Reset_Adj + Prepayment_Effect",
+    "margin_collateral": "VM_t - VM_t_minus_1 + IM_Funding + Collateral_Haircut_Adj"
+  },
+  "driver_details": {
+    "price_spot_delta": {
+      "label": "Spot / Underlying Price Move (Delta)",
+      "formula": "Delta * dS",
+      "sign_convention": "long_positive_on_up_move",
+      "inputs": [
+        "spot_price_t_minus_1",
+        "spot_price_t",
+        "delta"
+      ]
+    },
+    "gamma_convexity": {
+      "label": "Second-Order Curvature (Gamma / Convexity)",
+      "formula": "0.5 * Gamma * (dS)^2  or  0.5 * Convexity * (dy)^2 * PV",
+      "sign_convention": "long_gamma_or_convexity_positive",
+      "inputs": [
+        "gamma",
+        "convexity",
+        "spot_move",
+        "yield_move"
+      ]
+    },
+    "vol_vega": {
+      "label": "Implied Volatility Move (Vega / Vanna / Volga)",
+      "formula": "Vega * dSigma + Vanna * dS * dSigma + 0.5 * Volga * (dSigma)^2",
+      "sign_convention": "long_vol_positive_on_vol_up",
+      "inputs": [
+        "implied_vol_t_minus_1",
+        "implied_vol_t",
+        "vega",
+        "vanna",
+        "volga",
+        "vol_skew"
+      ]
+    },
+    "theta_time_decay": {
+      "label": "Time Decay / Theta / Pull-to-Par",
+      "formula": "Theta * dt",
+      "sign_convention": "long_option_typically_negative",
+      "inputs": [
+        "theta",
+        "valuation_date_t_minus_1",
+        "valuation_date_t",
+        "day_count"
+      ]
+    },
+    "ir_dv01": {
+      "label": "Interest Rate Curve Move (DV01 / PV01 / KRD / Rho)",
+      "formula": "-DV01 * dY_bp  or  Rho * dr",
+      "sign_convention": "long_duration_negative_on_yield_up",
+      "inputs": [
+        "yield_curve_t_minus_1",
+        "yield_curve_t",
+        "dv01",
+        "pv01",
+        "key_rate_duration",
+        "rho",
+        "discount_factor"
+      ]
+    },
+    "carry_accrual": {
+      "label": "Carry, Coupon Accrual, Dividend & Funding",
+      "formula": "Accrued_t - Accrued_t_minus_1 + Coupon_Paid + Dividend - Funding_Cost",
+      "sign_convention": "net_income_positive",
+      "inputs": [
+        "accrued_interest",
+        "coupon_rate",
+        "day_count",
+        "repo_rate",
+        "dividend",
+        "borrow_fee"
+      ]
+    },
+    "fx_translation": {
+      "label": "FX Spot & Cross-Currency Translation",
+      "formula": "MV_local * (FX_t - FX_t_minus_1) + FX_Delta * dFX",
+      "sign_convention": "positive_when_local_ccy_strengthens",
+      "inputs": [
+        "fx_spot_t_minus_1",
+        "fx_spot_t",
+        "fx_forward_points",
+        "xccy_basis",
+        "reporting_currency"
+      ]
+    },
+    "corporate_action_lifecycle": {
+      "label": "Lifecycle Events & Corporate Actions",
+      "formula": "Cashflow_Event + Exercise_Payoff + Reset_Adj + Prepayment_Effect",
+      "sign_convention": "cash_in_positive_net_of_mv_drop",
+      "inputs": [
+        "event_type",
+        "effective_date",
+        "fixings",
+        "exercise_indicator",
+        "prepayment_cpr_psa"
+      ]
+    },
+    "margin_collateral": {
+      "label": "Variation Margin, Initial Margin & Collateral",
+      "formula": "VM_t - VM_t_minus_1 + IM_Funding + Collateral_Haircut_Adj",
+      "sign_convention": "cash_received_positive",
+      "inputs": [
+        "variation_margin",
+        "initial_margin",
+        "haircut",
+        "csa_threshold",
+        "mta",
+        "collateral_balance"
+      ]
+    }
+  },
+  "reference_rates": {
+    "US": [
+      {
+        "name": "SOFR",
+        "currency": "USD",
+        "type": "RFR",
+        "day_count": "ACT/360"
+      },
+      {
+        "name": "EFFR",
+        "currency": "USD",
+        "type": "RFR",
+        "day_count": "ACT/360"
+      },
+      {
+        "name": "OBFR",
+        "currency": "USD",
+        "type": "RFR",
+        "day_count": "ACT/360"
+      },
+      {
+        "name": "CORRA",
+        "currency": "CAD",
+        "type": "RFR",
+        "day_count": "ACT/365F"
+      }
+    ],
+    "EMEA": [
+      {
+        "name": "ESTR",
+        "currency": "EUR",
+        "type": "RFR",
+        "day_count": "ACT/360"
+      },
+      {
+        "name": "EURIBOR",
+        "currency": "EUR",
+        "type": "IBOR",
+        "day_count": "ACT/360"
+      },
+      {
+        "name": "SONIA",
+        "currency": "GBP",
+        "type": "RFR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "SARON",
+        "currency": "CHF",
+        "type": "RFR",
+        "day_count": "ACT/360"
+      }
+    ],
+    "APAC": [
+      {
+        "name": "TONA",
+        "currency": "JPY",
+        "type": "RFR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "TIBOR",
+        "currency": "JPY",
+        "type": "IBOR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "HIBOR",
+        "currency": "HKD",
+        "type": "IBOR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "SORA",
+        "currency": "SGD",
+        "type": "RFR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "BBSW",
+        "currency": "AUD",
+        "type": "IBOR",
+        "day_count": "ACT/365F"
+      },
+      {
+        "name": "SHIBOR",
+        "currency": "CNY",
+        "type": "IBOR",
+        "day_count": "ACT/360"
+      }
+    ],
+    "GLOBAL": [
+      {
+        "name": "LIBOR",
+        "currency": "MULTI",
+        "type": "LEGACY_IBOR",
+        "day_count": "ACT/360"
+      }
+    ]
+  },
+  "top_instruments": [
+    {
+      "id": "INSTRUMENT-0015",
+      "name": "Abs",
+      "type": "abs"
+    },
+    {
+      "id": "INSTRUMENT-0016",
+      "name": "Convertible",
+      "type": "convertible"
+    },
+    {
+      "id": "INSTRUMENT-0017",
+      "name": "Tba",
+      "type": "tba"
+    },
+    {
+      "id": "INSTRUMENT-0018",
+      "name": "Inflation-Linked",
+      "type": "inflation-linked"
+    },
+    {
+      "id": "INSTRUMENT-0052",
+      "name": "Cross-Currency Swap",
+      "type": "cross-currency swap"
+    },
+    {
+      "id": "INSTRUMENT-0053",
+      "name": "Certificate Of Deposit",
+      "type": "certificate of deposit"
+    },
+    {
+      "id": "INSTRUMENT-0054",
+      "name": "Bankers Acceptance",
+      "type": "bankers acceptance"
+    },
+    {
+      "id": "INSTRUMENT-0055",
+      "name": "Leveraged Loan",
+      "type": "leveraged loan"
+    },
+    {
+      "id": "INSTRUMENT-0056",
+      "name": "Equity-Linked",
+      "type": "equity-linked"
+    },
+    {
+      "id": "INSTRUMENT-0057",
+      "name": "Bond Option",
+      "type": "bond option"
+    },
+    {
+      "id": "INSTRUMENT-0058",
+      "name": "Futures Option",
+      "type": "futures option"
+    },
+    {
+      "id": "INSTRUMENT-0079",
+      "name": "Bermudan Option",
+      "type": "bermudan option"
+    },
+    {
+      "id": "INSTRUMENT-0080",
+      "name": "Barrier Option",
+      "type": "barrier option"
+    },
+    {
+      "id": "INSTRUMENT-0081",
+      "name": "Asian Option",
+      "type": "asian option"
+    },
+    {
+      "id": "INSTRUMENT-0082",
+      "name": "Lookback Option",
+      "type": "lookback option"
+    },
+    {
+      "id": "INSTRUMENT-0083",
+      "name": "Binary Option",
+      "type": "binary option"
+    },
+    {
+      "id": "INSTRUMENT-0084",
+      "name": "Knock-Out",
+      "type": "knock-out"
+    },
+    {
+      "id": "INSTRUMENT-0085",
+      "name": "Box Spread",
+      "type": "box spread"
+    },
+    {
+      "id": "INSTRUMENT-0086",
+      "name": "Calendar Spread",
+      "type": "calendar spread"
+    },
+    {
+      "id": "INSTRUMENT-0087",
+      "name": "Index Option",
+      "type": "index option"
+    },
+    {
+      "id": "INSTRUMENT-0088",
+      "name": "Currency Option",
+      "type": "currency option"
+    },
+    {
+      "id": "INSTRUMENT-0089",
+      "name": "Exotic Option",
+      "type": "exotic option"
+    },
+    {
+      "id": "INSTRUMENT-0090",
+      "name": "Vanilla Option",
+      "type": "vanilla option"
+    },
+    {
+      "id": "INSTRUMENT-0007",
+      "name": "Cds",
+      "type": "cds"
+    },
+    {
+      "id": "INSTRUMENT-0008",
+      "name": "Cdo",
+      "type": "cdo"
+    }
+  ],
+  "evidence_summary": {
+    "price_spot_delta": [
+      {
+        "source": "Option Spread Strategies - Trading Up, Down, and Sideways Markets 2009.pdf",
+        "mentions": 853
+      },
+      {
+        "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+        "mentions": 655
+      },
+      {
+        "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+        "mentions": 538
+      }
+    ],
+    "gamma_convexity": [
+      {
+        "source": "fixed_income_securities.txt",
+        "mentions": 557
+      },
+      {
+        "source": "Option Spread Strategies - Trading Up, Down, and Sideways Markets 2009.pdf",
+        "mentions": 384
+      },
+      {
+        "source": "chapter_13_convexity.md",
+        "mentions": 356
+      }
+    ],
+    "vol_vega": [
+      {
+        "source": "Option Spread Strategies - Trading Up, Down, and Sideways Markets 2009.pdf",
+        "mentions": 676
+      },
+      {
+        "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+        "mentions": 298
+      },
+      {
+        "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+        "mentions": 293
+      }
+    ],
+    "theta_time_decay": [
+      {
+        "source": "Option Spread Strategies - Trading Up, Down, and Sideways Markets 2009.pdf",
+        "mentions": 540
+      },
+      {
+        "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+        "mentions": 89
+      },
+      {
+        "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+        "mentions": 87
+      }
+    ],
+    "ir_dv01": [
+      {
+        "source": "fixed_income_securities.txt",
+        "mentions": 1052
+      },
+      {
+        "source": "Bruce Tuckman Fixed Income Seucrities.pdf",
+        "mentions": 574
+      },
+      {
+        "source": "chapter_11_dv01_pv01_definitions_computation.md",
+        "mentions": 390
+      }
+    ],
+    "carry_accrual": [
+      {
+        "source": "fixed_income_securities.txt",
+        "mentions": 636
+      },
+      {
+        "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+        "mentions": 561
+      },
+      {
+        "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+        "mentions": 547
+      }
+    ],
+    "fx_translation": [
+      {
+        "source": "Currency Strategy - The Practitioners Guide to Currency Investing, Hedging and Forecasting 2002.pdf",
+        "mentions": 800
+      },
+      {
+        "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+        "mentions": 235
+      },
+      {
+        "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+        "mentions": 222
+      }
+    ],
+    "corporate_action_lifecycle": [
+      {
+        "source": "fixed_income_securities.txt",
+        "mentions": 2717
+      },
+      {
+        "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+        "mentions": 1409
+      },
+      {
+        "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+        "mentions": 1402
+      }
+    ],
+    "margin_collateral": [
+      {
+        "source": "fixed_income_securities.txt",
+        "mentions": 666
+      },
+      {
+        "source": "the-handbook-of-financial-instruments-fabozzi.pdf",
+        "mentions": 414
+      },
+      {
+        "source": "(Wiley Finance) John C. Hull-Risk Management and Financial Institutions-Wiley (2015).pdf",
+        "mentions": 398
+      }
+    ]
+  }
+}

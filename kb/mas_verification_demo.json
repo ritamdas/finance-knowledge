@@ -1,0 +1,908 @@
+[
+  {
+    "position_id": "POS-US-UST10Y",
+    "instrument_id": "US10Y Treasury Note",
+    "asset_class": "fixed_income",
+    "jurisdiction": "US",
+    "currency": "USD",
+    "as_of_date": "2026-12-22",
+    "observed_delta": 30500.0,
+    "attributed_delta": 30520.0,
+    "residual": -20.0,
+    "residual_pct": 0.06557377049180328,
+    "confidence": "Confirmed",
+    "expected_drivers": [
+      "ir_dv01",
+      "gamma_convexity",
+      "credit_cs01",
+      "carry_accrual",
+      "roll_down",
+      "theta_time_decay",
+      "fx_translation",
+      "corporate_action_lifecycle"
+    ],
+    "reported_drivers": {
+      "ir_dv01": 28400.0,
+      "gamma_convexity": 950.0,
+      "carry_accrual": 1050.0,
+      "roll_down": 120.0
+    },
+    "unexpected_drivers": [],
+    "missing_primary_drivers": [
+      "corporate_action_lifecycle",
+      "credit_cs01",
+      "fx_translation",
+      "theta_time_decay"
+    ],
+    "reference_rate_info": {
+      "id": "REFERENCERATE-0001",
+      "name": "SOFR",
+      "currency": "USD",
+      "jurisdiction": "US",
+      "rate_type": "RFR",
+      "day_count": "ACT/360"
+    },
+    "double_counting_warnings": [],
+    "driver_formulas": {
+      "ir_dv01": "-DV01 * dY_bp  or  Rho * dr",
+      "gamma_convexity": "0.5 * Gamma * (dS)^2  or  0.5 * Convexity * (dy)^2 * PV",
+      "carry_accrual": "Accrued_t - Accrued_t_minus_1 + Coupon_Paid + Dividend - Funding_Cost",
+      "roll_down": "PV(curve_t_minus_1, t) - PV(curve_t_minus_1, t_minus_1) - Carry"
+    },
+    "evidence_citations": {
+      "ir_dv01": [
+        {
+          "source": "fixed_income_securities.txt",
+          "mentions": 1052,
+          "matched_terms": [
+            "dv01",
+            "pv01",
+            "rho",
+            "modified duration",
+            "effective duration",
+            "macaulay duration"
+          ]
+        },
+        {
+          "source": "Bruce Tuckman Fixed Income Seucrities.pdf",
+          "mentions": 574,
+          "matched_terms": [
+            "dv01",
+            "pv01",
+            "effective duration",
+            "macaulay duration",
+            "discount curve",
+            "forward curve"
+          ]
+        },
+        {
+          "source": "chapter_11_dv01_pv01_definitions_computation.md",
+          "mentions": 390,
+          "matched_terms": [
+            "dv01",
+            "pv01",
+            "modified duration",
+            "macaulay duration",
+            "discount curve",
+            "zero curve"
+          ]
+        }
+      ],
+      "gamma_convexity": [
+        {
+          "source": "fixed_income_securities.txt",
+          "mentions": 557,
+          "matched_terms": [
+            "gamma",
+            "convexity",
+            "second-order",
+            "curvature",
+            "taylor expansion"
+          ]
+        },
+        {
+          "source": "Ch06HullFundamentals9thEd.pptx",
+          "mentions": 384,
+          "matched_terms": [
+            "gamma",
+            "convexity"
+          ]
+        },
+        {
+          "source": "chapter_13_convexity.md",
+          "mentions": 356,
+          "matched_terms": [
+            "gamma",
+            "convexity",
+            "second-order",
+            "curvature",
+            "taylor expansion"
+          ]
+        }
+      ],
+      "carry_accrual": [
+        {
+          "source": "fixed_income_securities.txt",
+          "mentions": 636,
+          "matched_terms": [
+            "accrued interest",
+            "carry",
+            "clean price",
+            "dirty price",
+            "full price",
+            "funding cost"
+          ]
+        },
+        {
+          "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+          "mentions": 561,
+          "matched_terms": [
+            "accrued interest",
+            "carry",
+            "clean price",
+            "dirty price",
+            "repo rate",
+            "dividend"
+          ]
+        },
+        {
+          "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+          "mentions": 547,
+          "matched_terms": [
+            "accrued interest",
+            "carry",
+            "clean price",
+            "dirty price",
+            "repo rate",
+            "dividend"
+          ]
+        }
+      ],
+      "roll_down": [
+        {
+          "source": "fixed_income_securities.txt",
+          "mentions": 111,
+          "matched_terms": [
+            "roll down",
+            "rolldown",
+            "conversion factor",
+            "implied repo rate",
+            "net basis"
+          ]
+        },
+        {
+          "source": "chapter_28_basis_trades.md",
+          "mentions": 96,
+          "matched_terms": [
+            "roll down",
+            "rolldown",
+            "basis convergence",
+            "conversion factor",
+            "net basis",
+            "carry and roll"
+          ]
+        },
+        {
+          "source": "chapter_07_bond_return_decomposition.md",
+          "mentions": 90,
+          "matched_terms": [
+            "roll down",
+            "rolldown",
+            "roll-down"
+          ]
+        }
+      ]
+    },
+    "verified_at": "2026-12-22T15:10:22.941465+00:00"
+  },
+  {
+    "position_id": "POS-EMEA-EQOPT",
+    "instrument_id": "SX5E 3M Call Option",
+    "asset_class": "options",
+    "jurisdiction": "EMEA",
+    "currency": "EUR",
+    "as_of_date": "2026-12-22",
+    "observed_delta": 68200.0,
+    "attributed_delta": 68100.0,
+    "residual": 100.0,
+    "residual_pct": 0.1466275659824047,
+    "confidence": "Confirmed",
+    "expected_drivers": [
+      "price_spot_delta",
+      "gamma_convexity",
+      "vol_vega",
+      "theta_time_decay",
+      "ir_dv01",
+      "carry_accrual",
+      "fx_translation",
+      "corporate_action_lifecycle",
+      "margin_collateral"
+    ],
+    "reported_drivers": {
+      "price_spot_delta": 52000.0,
+      "gamma_convexity": 6400.0,
+      "vol_vega": 13800.0,
+      "theta_time_decay": -4100.0
+    },
+    "unexpected_drivers": [],
+    "missing_primary_drivers": [
+      "carry_accrual",
+      "corporate_action_lifecycle",
+      "fx_translation",
+      "ir_dv01",
+      "margin_collateral"
+    ],
+    "reference_rate_info": {
+      "id": "REFERENCERATE-0004",
+      "name": "ESTR",
+      "currency": "EUR",
+      "jurisdiction": "EMEA",
+      "rate_type": "RFR",
+      "day_count": "ACT/360"
+    },
+    "double_counting_warnings": [],
+    "driver_formulas": {
+      "price_spot_delta": "Delta * dS",
+      "gamma_convexity": "0.5 * Gamma * (dS)^2  or  0.5 * Convexity * (dy)^2 * PV",
+      "vol_vega": "Vega * dSigma + Vanna * dS * dSigma + 0.5 * Volga * (dSigma)^2",
+      "theta_time_decay": "Theta * dt"
+    },
+    "evidence_citations": {
+      "price_spot_delta": [
+        {
+          "source": "Ch06HullFundamentals9thEd.pptx",
+          "mentions": 853,
+          "matched_terms": [
+            "delta",
+            "spot price",
+            "underlying price",
+            "moneyness"
+          ]
+        },
+        {
+          "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+          "mentions": 655,
+          "matched_terms": [
+            "delta",
+            "spot price",
+            "hedge ratio",
+            "delta hedging",
+            "black-scholes",
+            "moneyness"
+          ]
+        },
+        {
+          "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+          "mentions": 538,
+          "matched_terms": [
+            "delta",
+            "spot price",
+            "hedge ratio",
+            "delta hedging",
+            "black-scholes",
+            "moneyness"
+          ]
+        }
+      ],
+      "gamma_convexity": [
+        {
+          "source": "fixed_income_securities.txt",
+          "mentions": 557,
+          "matched_terms": [
+            "gamma",
+            "convexity",
+            "second-order",
+            "curvature",
+            "taylor expansion"
+          ]
+        },
+        {
+          "source": "Ch06HullFundamentals9thEd.pptx",
+          "mentions": 384,
+          "matched_terms": [
+            "gamma",
+            "convexity"
+          ]
+        },
+        {
+          "source": "chapter_13_convexity.md",
+          "mentions": 356,
+          "matched_terms": [
+            "gamma",
+            "convexity",
+            "second-order",
+            "curvature",
+            "taylor expansion"
+          ]
+        }
+      ],
+      "vol_vega": [
+        {
+          "source": "Ch06HullFundamentals9thEd.pptx",
+          "mentions": 676,
+          "matched_terms": [
+            "vega",
+            "implied volatility",
+            "volatility skew"
+          ]
+        },
+        {
+          "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+          "mentions": 298,
+          "matched_terms": [
+            "vega",
+            "implied volatility",
+            "volatility smile",
+            "volatility skew",
+            "volatility surface",
+            "stochastic volatility"
+          ]
+        },
+        {
+          "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+          "mentions": 293,
+          "matched_terms": [
+            "vega",
+            "implied volatility",
+            "volatility smile",
+            "volatility skew",
+            "volatility surface",
+            "stochastic volatility"
+          ]
+        }
+      ],
+      "theta_time_decay": [
+        {
+          "source": "Ch06HullFundamentals9thEd.pptx",
+          "mentions": 540,
+          "matched_terms": [
+            "theta",
+            "time decay",
+            "passage of time",
+            "decay"
+          ]
+        },
+        {
+          "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+          "mentions": 89,
+          "matched_terms": [
+            "theta",
+            "time decay",
+            "pull to par",
+            "passage of time",
+            "decay"
+          ]
+        },
+        {
+          "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+          "mentions": 87,
+          "matched_terms": [
+            "theta",
+            "time decay",
+            "pull to par",
+            "passage of time",
+            "decay"
+          ]
+        }
+      ]
+    },
+    "verified_at": "2026-12-22T15:10:22.941798+00:00"
+  },
+  {
+    "position_id": "POS-US-WTIFUT",
+    "instrument_id": "CL Feb27 WTI Crude Future",
+    "asset_class": "futures_forwards",
+    "jurisdiction": "US",
+    "currency": "USD",
+    "as_of_date": "2026-12-22",
+    "observed_delta": -42500.0,
+    "attributed_delta": -42500.0,
+    "residual": 0.0,
+    "residual_pct": 0.0,
+    "confidence": "Confirmed",
+    "expected_drivers": [
+      "price_spot_delta",
+      "ir_dv01",
+      "carry_accrual",
+      "roll_down",
+      "fx_translation",
+      "commodity_curve",
+      "margin_collateral",
+      "corporate_action_lifecycle"
+    ],
+    "reported_drivers": {
+      "price_spot_delta": -45000.0,
+      "commodity_curve": 2800.0,
+      "margin_collateral": -300.0
+    },
+    "unexpected_drivers": [],
+    "missing_primary_drivers": [
+      "carry_accrual",
+      "corporate_action_lifecycle",
+      "fx_translation",
+      "ir_dv01",
+      "roll_down"
+    ],
+    "reference_rate_info": null,
+    "double_counting_warnings": [],
+    "driver_formulas": {
+      "price_spot_delta": "Delta * dS",
+      "commodity_curve": "F = S * exp((r + u - y) * T)",
+      "margin_collateral": "VM_t - VM_t_minus_1 + IM_Funding + Collateral_Haircut_Adj"
+    },
+    "evidence_citations": {
+      "price_spot_delta": [
+        {
+          "source": "Ch06HullFundamentals9thEd.pptx",
+          "mentions": 853,
+          "matched_terms": [
+            "delta",
+            "spot price",
+            "underlying price",
+            "moneyness"
+          ]
+        },
+        {
+          "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+          "mentions": 655,
+          "matched_terms": [
+            "delta",
+            "spot price",
+            "hedge ratio",
+            "delta hedging",
+            "black-scholes",
+            "moneyness"
+          ]
+        },
+        {
+          "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+          "mentions": 538,
+          "matched_terms": [
+            "delta",
+            "spot price",
+            "hedge ratio",
+            "delta hedging",
+            "black-scholes",
+            "moneyness"
+          ]
+        }
+      ],
+      "commodity_curve": [
+        {
+          "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+          "mentions": 70,
+          "matched_terms": [
+            "convenience yield",
+            "storage cost",
+            "contango",
+            "backwardation",
+            "normal backwardation",
+            "seasonality"
+          ]
+        },
+        {
+          "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+          "mentions": 69,
+          "matched_terms": [
+            "convenience yield",
+            "storage cost",
+            "contango",
+            "backwardation",
+            "normal backwardation",
+            "seasonality"
+          ]
+        },
+        {
+          "source": "chapter_04_money_market_building_blocks.md",
+          "mentions": 48,
+          "matched_terms": [
+            "seasonality"
+          ]
+        }
+      ],
+      "margin_collateral": [
+        {
+          "source": "fixed_income_securities.txt",
+          "mentions": 666,
+          "matched_terms": [
+            "variation margin",
+            "initial margin",
+            "margin call",
+            "mark-to-market",
+            "collateral",
+            "haircut"
+          ]
+        },
+        {
+          "source": "the-handbook-of-financial-instruments-fabozzi.pdf",
+          "mentions": 414,
+          "matched_terms": [
+            "variation margin",
+            "initial margin",
+            "margin call",
+            "mark-to-market",
+            "collateral",
+            "haircut"
+          ]
+        },
+        {
+          "source": "(Wiley Finance) John C. Hull-Risk Management and Financial Institutions-Wiley (2015).pdf",
+          "mentions": 398,
+          "matched_terms": [
+            "variation margin",
+            "initial margin",
+            "margin call",
+            "mark-to-market",
+            "collateral",
+            "haircut"
+          ]
+        }
+      ]
+    },
+    "verified_at": "2026-12-22T15:10:22.942034+00:00"
+  },
+  {
+    "position_id": "POS-APAC-XCCY",
+    "instrument_id": "USD/JPY 5Y Cross-Currency Swap",
+    "asset_class": "rates_derivatives",
+    "jurisdiction": "APAC",
+    "currency": "JPY",
+    "as_of_date": "2026-12-22",
+    "observed_delta": 3250000.0,
+    "attributed_delta": 3130000.0,
+    "residual": 120000.0,
+    "residual_pct": 3.6923076923076925,
+    "confidence": "Strong",
+    "expected_drivers": [
+      "ir_dv01",
+      "gamma_convexity",
+      "vol_vega",
+      "theta_time_decay",
+      "carry_accrual",
+      "roll_down",
+      "fx_translation",
+      "xva_adjustment",
+      "margin_collateral"
+    ],
+    "reported_drivers": {
+      "ir_dv01": 1200000.0,
+      "fx_translation": 1900000.0,
+      "xva_adjustment": -120000.0,
+      "carry_accrual": 150000.0
+    },
+    "unexpected_drivers": [],
+    "missing_primary_drivers": [
+      "gamma_convexity",
+      "margin_collateral",
+      "roll_down",
+      "theta_time_decay",
+      "vol_vega"
+    ],
+    "reference_rate_info": {
+      "id": "REFERENCERATE-0008",
+      "name": "TONA",
+      "currency": "JPY",
+      "jurisdiction": "APAC",
+      "rate_type": "RFR",
+      "day_count": "ACT/365F"
+    },
+    "double_counting_warnings": [],
+    "driver_formulas": {
+      "ir_dv01": "-DV01 * dY_bp  or  Rho * dr",
+      "fx_translation": "MV_local * (FX_t - FX_t_minus_1) + FX_Delta * dFX",
+      "xva_adjustment": "dXVA = dCVA + dDVA + dFVA + dMVA + dKVA",
+      "carry_accrual": "Accrued_t - Accrued_t_minus_1 + Coupon_Paid + Dividend - Funding_Cost"
+    },
+    "evidence_citations": {
+      "ir_dv01": [
+        {
+          "source": "fixed_income_securities.txt",
+          "mentions": 1052,
+          "matched_terms": [
+            "dv01",
+            "pv01",
+            "rho",
+            "modified duration",
+            "effective duration",
+            "macaulay duration"
+          ]
+        },
+        {
+          "source": "Bruce Tuckman Fixed Income Seucrities.pdf",
+          "mentions": 574,
+          "matched_terms": [
+            "dv01",
+            "pv01",
+            "effective duration",
+            "macaulay duration",
+            "discount curve",
+            "forward curve"
+          ]
+        },
+        {
+          "source": "chapter_11_dv01_pv01_definitions_computation.md",
+          "mentions": 390,
+          "matched_terms": [
+            "dv01",
+            "pv01",
+            "modified duration",
+            "macaulay duration",
+            "discount curve",
+            "zero curve"
+          ]
+        }
+      ],
+      "fx_translation": [
+        {
+          "source": "chapter_02_time_value_discount_factors_replication.md",
+          "mentions": 800,
+          "matched_terms": [
+            "exchange rate",
+            "forward points",
+            "interest rate parity",
+            "cross-currency basis"
+          ]
+        },
+        {
+          "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+          "mentions": 235,
+          "matched_terms": [
+            "exchange rate",
+            "interest rate parity",
+            "revaluation",
+            "quanto"
+          ]
+        },
+        {
+          "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+          "mentions": 222,
+          "matched_terms": [
+            "exchange rate",
+            "interest rate parity",
+            "revaluation",
+            "quanto"
+          ]
+        }
+      ],
+      "xva_adjustment": [
+        {
+          "source": "chapter_34_xva_overview.md",
+          "mentions": 406,
+          "matched_terms": [
+            "cva",
+            "dva",
+            "fva",
+            "mva",
+            "kva",
+            "xva"
+          ]
+        },
+        {
+          "source": "chapter_32_counterparty_exposure_basics.md",
+          "mentions": 212,
+          "matched_terms": [
+            "cva",
+            "dva",
+            "xva",
+            "wrong-way risk",
+            "expected positive exposure",
+            "epe"
+          ]
+        },
+        {
+          "source": "(Wiley Finance) John C. Hull-Risk Management and Financial Institutions-Wiley (2015).pdf",
+          "mentions": 209,
+          "matched_terms": [
+            "cva",
+            "dva",
+            "wrong-way risk",
+            "potential future exposure",
+            "netting"
+          ]
+        }
+      ],
+      "carry_accrual": [
+        {
+          "source": "fixed_income_securities.txt",
+          "mentions": 636,
+          "matched_terms": [
+            "accrued interest",
+            "carry",
+            "clean price",
+            "dirty price",
+            "full price",
+            "funding cost"
+          ]
+        },
+        {
+          "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+          "mentions": 561,
+          "matched_terms": [
+            "accrued interest",
+            "carry",
+            "clean price",
+            "dirty price",
+            "repo rate",
+            "dividend"
+          ]
+        },
+        {
+          "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+          "mentions": 547,
+          "matched_terms": [
+            "accrued interest",
+            "carry",
+            "clean price",
+            "dirty price",
+            "repo rate",
+            "dividend"
+          ]
+        }
+      ]
+    },
+    "verified_at": "2026-12-22T15:10:22.942399+00:00"
+  },
+  {
+    "position_id": "POS-US-TERMLOAN",
+    "instrument_id": "Senior Secured Term Loan B",
+    "asset_class": "loans",
+    "jurisdiction": "US",
+    "currency": "USD",
+    "as_of_date": "2026-12-22",
+    "observed_delta": -40000.0,
+    "attributed_delta": -40000.0,
+    "residual": 0.0,
+    "residual_pct": 0.0,
+    "confidence": "Confirmed",
+    "expected_drivers": [
+      "ir_dv01",
+      "credit_cs01",
+      "carry_accrual",
+      "fx_translation",
+      "corporate_action_lifecycle",
+      "margin_collateral"
+    ],
+    "reported_drivers": {
+      "credit_cs01": -55000.0,
+      "carry_accrual": 14800.0,
+      "ir_dv01": 200.0
+    },
+    "unexpected_drivers": [],
+    "missing_primary_drivers": [
+      "corporate_action_lifecycle",
+      "fx_translation",
+      "margin_collateral"
+    ],
+    "reference_rate_info": {
+      "id": "REFERENCERATE-0001",
+      "name": "SOFR",
+      "currency": "USD",
+      "jurisdiction": "US",
+      "rate_type": "RFR",
+      "day_count": "ACT/360"
+    },
+    "double_counting_warnings": [],
+    "driver_formulas": {
+      "credit_cs01": "-CS01 * dSpread_bp + JTD",
+      "carry_accrual": "Accrued_t - Accrued_t_minus_1 + Coupon_Paid + Dividend - Funding_Cost",
+      "ir_dv01": "-DV01 * dY_bp  or  Rho * dr"
+    },
+    "evidence_citations": {
+      "credit_cs01": [
+        {
+          "source": "fixed_income_securities.txt",
+          "mentions": 427,
+          "matched_terms": [
+            "credit spread",
+            "oas",
+            "option-adjusted spread",
+            "discount margin",
+            "spread duration",
+            "probability of default"
+          ]
+        },
+        {
+          "source": "chapter_08_spreads_101.md",
+          "mentions": 271,
+          "matched_terms": [
+            "cs01",
+            "credit spread",
+            "z-spread",
+            "g-spread",
+            "i-spread",
+            "oas"
+          ]
+        },
+        {
+          "source": "chapter_52_credit_trading_strategies.md",
+          "mentions": 271,
+          "matched_terms": [
+            "cs01",
+            "credit spread",
+            "z-spread",
+            "asset-swap spread",
+            "hazard rate",
+            "recovery rate"
+          ]
+        }
+      ],
+      "carry_accrual": [
+        {
+          "source": "fixed_income_securities.txt",
+          "mentions": 636,
+          "matched_terms": [
+            "accrued interest",
+            "carry",
+            "clean price",
+            "dirty price",
+            "full price",
+            "funding cost"
+          ]
+        },
+        {
+          "source": "Options, Futures and Other Derivatives 8th John Hull.pdf",
+          "mentions": 561,
+          "matched_terms": [
+            "accrued interest",
+            "carry",
+            "clean price",
+            "dirty price",
+            "repo rate",
+            "dividend"
+          ]
+        },
+        {
+          "source": "Options Futures and Other Derivatives by John C Hull.PDF",
+          "mentions": 547,
+          "matched_terms": [
+            "accrued interest",
+            "carry",
+            "clean price",
+            "dirty price",
+            "repo rate",
+            "dividend"
+          ]
+        }
+      ],
+      "ir_dv01": [
+        {
+          "source": "fixed_income_securities.txt",
+          "mentions": 1052,
+          "matched_terms": [
+            "dv01",
+            "pv01",
+            "rho",
+            "modified duration",
+            "effective duration",
+            "macaulay duration"
+          ]
+        },
+        {
+          "source": "Bruce Tuckman Fixed Income Seucrities.pdf",
+          "mentions": 574,
+          "matched_terms": [
+            "dv01",
+            "pv01",
+            "effective duration",
+            "macaulay duration",
+            "discount curve",
+            "forward curve"
+          ]
+        },
+        {
+          "source": "chapter_11_dv01_pv01_definitions_computation.md",
+          "mentions": 390,
+          "matched_terms": [
+            "dv01",
+            "pv01",
+            "modified duration",
+            "macaulay duration",
+            "discount curve",
+            "zero curve"
+          ]
+        }
+      ]
+    },
+    "verified_at": "2026-12-22T15:10:22.942636+00:00"
+  }
+]
